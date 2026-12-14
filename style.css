@@ -1652,17 +1652,29 @@ tbody tr:last-child td {
   box-shadow: 0 0 12px rgba(255, 230, 59, 0.55);
 }
 
-/* ESTRUTURA IDEAL PARA CELULAR (ATIVA NO MODO-MOBILE OU TELAS PEQUENAS) */
+/* ESTRUTURA IDEAL PARA TELEMÓVEL (ATIVA NO MODO-MOBILE OU ECRÃS PEQUENOS) */
 body.modo-mobile .topo {
-  padding: 22px 0;
+  width: 100%;
+  padding: 20px 14px;
+}
+
+body.modo-mobile .topo-largo {
+  width: 100%;
+  max-width: 100%;
 }
 
 body.modo-mobile .topo-grade,
 body.modo-mobile .layout-principal {
   grid-template-columns: 1fr;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   gap: 16px;
+}
+
+body.modo-mobile .topo-textos {
+  width: 100%;
 }
 
 body.modo-mobile .topo-easter-esq {
@@ -1670,13 +1682,36 @@ body.modo-mobile .topo-easter-esq {
   height: 72px;
 }
 
+body.modo-mobile .titulo-real {
+  font-size: clamp(1.65rem, 7.2vw, 2.35rem);
+  letter-spacing: 1.5px;
+}
+
 body.modo-mobile .subtitulo-adendo-wrap {
-  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+body.modo-mobile .linha-adendo-topo {
+  flex: 1 1 20px;
+  min-width: 18px;
 }
 
 body.modo-mobile .subtitulo {
-  font-size: 0.96rem;
-  letter-spacing: 1.6px;
+  font-size: clamp(0.76rem, 3.3vw, 1.05rem);
+  letter-spacing: 1px;
+  gap: 6px;
+}
+
+body.modo-mobile .subtitulo span {
+  white-space: nowrap;
+}
+
+body.modo-mobile .cruz-subtitulo {
+  width: 16px;
+  height: 20px;
 }
 
 body.modo-mobile .topo-brasao-area {
