@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Script de TAF — Capela Militar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- MODAL DE VÍDEO EM FOCO (FORA DOS CARDS PARA NÃO SER DESFOCADO) -->
+  <div id="modal-video-foco" class="modal-video-foco" aria-hidden="true">
+    <div class="modal-video-backdrop" data-fechar-video></div>
+    <div class="modal-video-caixa" role="dialog" aria-modal="true" aria-label="Reprodutor de vídeo">
+      <div class="modal-video-topo">
+        <span id="modal-video-titulo" class="modal-video-titulo">Vídeo</span>
+        <button type="button" id="btn-fechar-video" class="btn-fechar-video" aria-label="Fechar vídeo">
+          ✕ Fechar
+        </button>
+      </div>
+      <video id="modal-video-player" controls playsinline></video>
+    </div>
+  </div>
+
+  <!-- MODAL DE CRÉDITOS EM FOCO COM FUNDO DESFOCADO -->
+  <div id="modal-creditos" class="modal-video-foco" aria-hidden="true">
+    <div class="modal-video-backdrop" data-fechar-creditos></div>
+    <div class="modal-video-caixa modal-creditos-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-creditos-titulo">
+      <div class="modal-video-topo">
+        <span id="modal-creditos-titulo" class="modal-video-titulo">Créditos do Projeto</span>
+        <button type="button" id="btn-fechar-creditos" class="btn-fechar-video" aria-label="Fechar créditos">
+          ✕ Fechar
+        </button>
+      </div>
+      <div class="creditos-corpo">
+        <ul class="lista-creditos">
+          <li>
+            <span class="cargo-credito">Script e Organização/Escrita por:</span>
+            <strong class="nome-credito">lenne591</strong>
+          </li>
+          <li>
+            <span class="cargo-credito">Estrutura do Site e Customização por:</span>
+            <strong class="nome-credito">Stock_Samuel</strong>
+          </li>
+          <li>
+            <span class="cargo-credito">Clipes feito por:</span>
+            <strong class="nome-credito">biel_05201</strong>
+          </li>
+        </ul>
+        <div class="creditos-imagem-area">
+          <img src="imagens/bolin.webp" alt="Bolin — Capela Militar" class="imagem-creditos-bolin" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="topo">
+    <div class="container topo-largo topo-grade">
+      <div class="topo-easter-esq" aria-label="Easter egg">
+        <img src="imagens/stop.png" alt="Stop" class="easter-stop-img" />
+      </div>
+
+      <div class="topo-textos">
+        <h1 class="titulo-real">SCRIPT DE TAF</h1>
+        <p class="subtitulo">DA CAPELA MILITAR</p>
+        <div class="assinatura">De: lenne591 &bull; Para: Capela Militar</div>
+      </div>
+
+      <div class="topo-brasao-area">
+        <img src="imagens/capela.webp" alt="Brasão da Capela Militar" class="brasao-capela" />
+      </div>
+    </div>
+  </header>
+
+  <nav class="menu-rapido" aria-label="Navegação das etapas">
+    <div class="container menu-lista">
+      <a href="#etapa-1">1. Organização</a>
+      <a href="#etapa-2">2. Marcha</a>
+      <a href="#etapa-3">3. Perguntas</a>
+      <a href="#etapa-4">4. Saudações e STS</a>
+      <a href="#etapa-5">5. JJs</a>
+      <a href="#etapa-6">6. Volvers</a>
+      <a href="#etapa-7">7. Formação</a>
+      <a href="#etapa-8">8. Parkours</a>
+      <a href="#etapa-9">9. PvP</a>
+      <a href="#etapa-10">10. Corte</a>
+      <a href="#etapa-11">11. Batismo</a>
+      <a href="#etapa-12">12. Capela STS</a>
+      <a href="#etapa-13">13. Texto</a>
+      <a href="#etapa-14">14. Pergunta Final</a>
+      <a href="#etapa-15">15. Aprovação</a>
+    </div>
+  </nav>
+
+  <div class="container layout-principal">
+    <aside class="coluna-lateral-creditos" aria-label="Créditos do projeto">
+      <button type="button" id="btn-abrir-creditos" class="btn-creditos-grande" aria-haspopup="dialog" aria-controls="modal-creditos">
+        <span class="rotulo-creditos-grande">CRÉDITOS</span>
+        <span class="sub-creditos-grande">Alta Cúpula</span>
+      </button>
+    </aside>
+
+    <main class="conteudo">
+      <!-- 1. ORGANIZAÇÃO INICIAL -->
+      <section id="etapa-1" class="card">
+        <div class="card-cabecalho">
+          <span class="numero">01</span>
+          <h2 class="nome-etapa-cromatico">Organização inicial</h2>
+        </div>
+        <p class="linha-negrito">Fale o código apenas <strong>3 vezes</strong> na call e mande os participantes irem para a frente da Capela. Informe que todos devem ir de <strong>Boina</strong>.</p>
+        <p class="linha-negrito">No início do TAF, escolha um <strong class="coroinha-destaque">Coroinha</strong> para organizar a fila dos participantes.</p>
+        <p class="linha-tempo-comando">
+          <span class="tempo-fila-vermelho">Tempo para organizar a fila:</span>
+          <span class="comando-pixel-box" data-typewriter=";cd 175"></span>
+        </p>
+      </section>
+
+      <!-- 2. MARCHA -->
+      <section id="etapa-2" class="card">
+        <div class="card-cabecalho">
+          <span class="numero">02</span>
+          <h2 class="nome-etapa-cromatico">Marcha</h2>
+        </div>
+        <p class="linha-negrito">Após a organização, o <strong class="coroinha-destaque">Coroinha</strong> fará a marcha até a ponte. Os auxiliares estão permitidos a atrapalhar a marcha; a cada toque que o <strong class="coroinha-destaque">Coroinha</strong> fizer, todos deverão pagar <strong>10 JJs</strong> quando chegarem na ponte, além de <strong>10 JJs</strong> a cada erro do <strong class="coroinha-destaque">Coroinha</strong>.</p>
+
+        <div class="bloco-comandos luz-cursor-box" data-spotlight>
+          <p class="rotulo">Os comandos devem ser:</p>
+          <ul class="lista-comandos">
+            <li>ATENÇÃO FIÉIS, PREPARAR PARA MARCHAR!</li>
+            <li>ATENÇÃO FIÉIS, MARCHEM!</li>
+            <li>ATENÇÃO FIÉIS, AUTO!</li>
+          </ul>
+
+          <div class="grade-videos-etapa-2">
+            <button type="button" class="video-thumb-card" data-video="imagens/clone.mp4" data-titulo="1. ;clone" aria-label="Reproduzir vídeo ;clone">
+              <span class="etiqueta-video-real">1. ;clone</span>
+              <video src="imagens/clone.mp4#t=0.1" muted preload="metadata" playsinline></video>
+              <span class="play-minimal-brilhante" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="38" height="38" fill="none">
+                  <path d="M8.5 5.8C8.5 4.4 10.05 3.55 11.24 4.3L22.34 11.3C23.45 12 23.45 13.62 22.34 14.32L11.24 21.32C10.05 22.07 8.5 21.22 8.5 19.82V5.8Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="video-thumb-card" data-video="imagens/escudo.mp4" data-titulo="2. Escudo Divisonal" aria-label="Reproduzir vídeo Escudo Divisonal">
+              <span class="etiqueta-video-real">2. Escudo Divisonal</span>
+              <video src="imagens/escudo.mp4#t=0.1" muted preload="metadata" playsinline></video>
+              <span class="play-minimal-brilhante" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="38" height="38" fill="none">
+                  <path d="M8.5 5.8C8.5 4.4 10.05 3.55 11.24 4.3L22.34 11.3C23.45 12 23.45 13.62 22.34 14.32L11.24 21.32C10.05 22.07 8.5 21.22 8.5 19.82V5.8Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Somente a Primeira marcha poderá atrapalhar o <strong class="coroinha-destaque">COROINHA!</strong>
+          </span>
+        </div>
+
+        <ul class="lista-adendos-vermelhos">
+          <li class="adendo-bullet-vermelho">
+            <strong>Formas de Atrapalhar a marcha do COROINHA!:</strong>
+          </li>
+          <li class="adendo-bullet-vermelho">
+            Com comando <span class="comando-pixel-box" data-typewriter=";clone"></span>
+          </li>
+          <li class="adendo-bullet-vermelho">
+            Entra na frente com o Escudo Divisonal.
+          </li>
+        </ul>
+
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Expliquem como deve ser escrito. Se o <strong class="coroinha-destaque">COROINHA!</strong> errar os comandos <strong>2 vezes</strong>, ele será <span class="palavra-dispensado">dispensado</span>.
+          </span>
+        </div>
+      </section>
+
+      <!-- 3. PERGUNTAS INICIAIS -->
+      <section id="etapa-3" class="card">
+        <div class="card-cabecalho">
+          <span class="numero">03</span>
+          <h2 class="nome-etapa-cromatico">Perguntas iniciais</h2>
+        </div>
+        <p class="linha-negrito">Após chegar à ponte, o instrutor fará <strong>duas perguntas</strong> para os participantes. Cada resposta terá um tempo para cada plataforma: separe os <strong>Consoles</strong> do resto — serão duas perguntas para os Consoles e duas para o restante.</p>
+
+        <ul class="bullet-comando-etapa-3">
+          <li>
+            <span>Peça que os participantes respondam as perguntas à seguir com o seguinte comando</span>
+            <span class="comando-pixel-box" data-typewriter=";titler"></span>
+          </li>
+        </ul>
+
+        <div class="grade-plataformas">
+          <article class="painel-plataforma">
+            <div class="painel-topo">
+              <h3>Consoles</h3>
+              <span class="badge-tempo-loop">60 segundos</span>
+            </div>
+            <ol class="lista-perguntas">
+              <li>
+                <span class="pergunta-amarela">Qual é o nome do Criador da Capela?</span>
+                <button type="button" class="resposta-toggle" aria-expanded="false" aria-controls="resp-c1">
+                  <span class="label-resposta">Resposta</span>
+                  <span class="indicador-clique">Clique para ver</span>
+                </button>
+                <div id="resp-c1" class="resposta-painel">
+                  <div class="resposta-painel-inner">
+                    <div class="valor-resposta vermelho-brilhante">thayllersb.</div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <span class="pergunta-amarela">Qual é o jeito correto de falar a patente de Comandante da Capela?</span>
+                <button type="button" class="resposta-toggle" aria-expanded="false" aria-controls="resp-c2">
+                  <span class="label-resposta">Resposta</span>
+                  <span class="indicador-clique">Clique para ver</span>
+                </button>
+                <div id="resp-c2" class="resposta-painel">
+                  <div class="resposta-painel-inner">
+                    <div class="valor-resposta vermelho-brilhante">Capelão-Mor.</div>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="painel-plataforma">
+            <div class="painel-topo">
+              <h3>PC e Mobile</h3>
+              <span class="badge-tempo-loop">25 segundos</span>
+            </div>
+            <ol class="lista-perguntas">
+              <li>
+                <span class="pergunta-amarela">Quais são os templários da nossa Capelania Militar?</span>
+                <button type="button" class="resposta-toggle" aria-expanded="false" aria-controls="resp-p1">
+                  <span class="label-resposta">Resposta</span>
+                  <span class="indicador-clique">Clique para ver</span>
+                </button>
+                <div id="resp-p1" class="resposta-painel">
+                  <div class="resposta-painel-inner">
+                    <div class="valor-resposta vermelho-brilhante"><em>Non nobis Domine... ("Não para nós, mas para a glória de Teu Nome")</em></div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <span class="pergunta-amarela">Quais são os nomes do Comandante e do Subcomandante da Capelania Militar?</span>
+                <button type="button" class="resposta-toggle" aria-expanded="false" aria-controls="resp-p2">
+                  <span class="label-resposta">Resposta</span>
+                  <span class="indicador-clique">Clique para ver</span>
+                </button>
+                <div id="resp-p2" class="resposta-painel">
+                  <div class="resposta-painel-inner">
+                    <div class="valor-resposta vermelho-brilhante">lenne591 e Juninhodel33.</div>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Se acertar as duas perguntas, fica. Se errar uma pergunta, deverá ser <span class="palavra-dispensado">dispensado</span>.
+          </span>
+        </div>
+      </section>
+
+      <!-- 4. SAUDAÇÕES E STS -->
+      <section id="etapa-4" class="card">
+        <div class="card-cabecalho">
+          <span class="numero">04</span>
+          <h2 class="nome-etapa-cromatico">Saudações e STS</h2>
+        </div>
+        <p>Depois das perguntas, todos deverão retornar ao portão da igreja e realizar as saudações:</p>
+        <div class="bloco-saudacoes">
+          <p class="saudacao-vermelha">“Saudações, senhor Capelão.”</p>
+          <p class="saudacao-amarela">“Saudações, senhores Capelães.”</p>
+        </div>
+        <p class="linha-negrito">
+          Quem errar as saudações será <span class="palavra-dispensado">dispensado</span>. Quem acertar deverá realizar o <strong>STS</strong> e permanecer em formação.
+        </p>
+      </section>
+
+      <!-- 5. JJS -->
+      <section id="etapa-5" class="card">
+        <div class="card-cabecalho card-cabecalho-pontos">
+          <div class="card-titulo-grupo">
+            <span class="numero">05</span>
+            <h2 class="nome-etapa-cromatico">JJS</h2>
+          </div>
+          <span class="badge-pontos-direita">
+            <span>PONTOS</span>
+            <strong class="numero-pontos-branco">1+</strong>
+          </span>
+        </div>
+        <p class="linha-negrito">Quando todos estiverem no <strong>STS</strong>, o instrutor dará início ao <strong>JJS</strong>. Quem concluir dentro do tempo estabelecido receberá <strong>1 ponto</strong>. Quem não concluir dentro do tempo será <span class="palavra-dispensado">dispensado</span>.</p>
+
+        <div class="tabela-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Plataforma</th>
+                <th>Quantidade</th>
+                <th>Tempo limite</th>
+                <th>Pontuação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mobile</td>
+                <td>165 JJ’s</td>
+                <td>140 segundos</td>
+                <td>1 ponto</td>
+              </tr>
+              <tr>
+                <td>Consoles</td>
+                <td>220 JJ’s</td>
+                <td>170 segundos</td>
+                <td>1 ponto</td>
+              </tr>
+              <tr>
+                <td>PC</td>
+                <td>140 JJ’s</td>
+                <td>145 segundos</td>
+                <td>1 ponto</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. VOLVERS -->
+      <section id="etapa-6" class="card">
+        <div class="card-cabecalho card-cabecalho-pontos">
+          <div class="card-titulo-grupo">
+            <span class="numero">06</span>
+            <h2 class="nome-etapa-cromatico">Volvers</h2>
+          </div>
+          <span class="badge-pontos-direita">
+            <span>PONTOS</span>
+            <strong class="numero-pontos-branco">1+</strong>
+          </span>
+        </div>
+        <p class="linha-negrito">Serão realizados <strong>7 Volvers escritos</strong>. Durante essa etapa, <strong>haverá comandos falsos</strong>.</p>
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Ao atingir <strong>2 erros</strong>, o participante será <span class="palavra-dispensado">dispensado</span>.
+          </span>
+        </div>
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Caso errar <strong>1 volver</strong> não receberá ponto.
+          </span>
+        </div>
+      </section>
+
+      <!-- 7. FORMAÇÃO E MARCHA -->
+      <section id="etapa-7" class="card">
+        <div class="card-cabecalho">
+          <span class="numero">07</span>
+          <h2 class="nome-etapa-cromatico">Formação e marcha</h2>
+        </div>
+        <p class="linha-negrito">Após essa etapa, o <strong class="coroinha-destaque">Coroinha</strong> deverá organizar os participantes <strong>restantes em fila única no portão da igreja e anunciar os comandos abaixo</strong>, exatamente nesta ordem:</p>
+        <div class="bloco-comandos luz-cursor-box" data-spotlight>
+          <p class="rotulo">Os comandos devem ser:</p>
+          <ul class="lista-comandos">
+            <li>ATENÇÃO FIÉIS, PREPARAR PARA MARCHAR!</li>
+            <li>ATENÇÃO FIÉIS, MARCHEM!</li>
+            <li>ATENÇÃO FIÉIS, AUTO!</li>
+          </ul>
+        </div>
+        <p class="linha-negrito">Os comandos devem ser escritos em <strong>letras maiúsculas</strong>, com <strong>vírgula depois de “FIÉIS”</strong>. Em seguida, o grupo deverá marchar até os parkours.</p>
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Se o <strong class="coroinha-destaque">COROINHA!</strong> errar os comandos <strong>2 vezes</strong>, será <span class="palavra-dispensado">dispensado</span>.
+          </span>
+        </div>
+      </section>
+
+      <!-- 8. PARKOURS -->
+      <section id="etapa-8" class="card">
+        <div class="card-cabecalho card-cabecalho-pontos">
+          <div class="card-titulo-grupo">
+            <span class="numero">08</span>
+            <h2 class="nome-etapa-cromatico">Parkours</h2>
+          </div>
+          <span class="badge-pontos-direita">
+            <span>PONTOS</span>
+            <strong class="numero-pontos-branco">4+</strong>
+          </span>
+        </div>
+        <ul class="lista-tempos linha-negrito">
+          <li><strong>Parkour 1:</strong> 6 segundos</li>
+          <li><strong>Parkour 2:</strong> 7 segundos</li>
+          <li><strong>Parkour 3:</strong> 5 segundos</li>
+          <li><strong>Parkour 4:</strong> 5 segundos</li>
+        </ul>
+
+        <div class="bloco-torre">
+          <span class="rotulo-torre linha-negrito"><strong>Torre:</strong></span>
+          <div class="chave-torre" aria-hidden="true">{</div>
+          <div class="plataformas-torre">
+            <div class="item-torre">
+              <span class="grad-cinza-pc">PC/CONSOLE</span>: <span class="linha-negrito"><strong>5 segundos</strong></span>
+            </div>
+            <div class="item-torre">
+              <span class="grad-cinza-mobile">MOBILES</span>: <span class="linha-negrito"><strong>7 segundos</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="adendo-verde-barra">
+          <span class="barra-verde" aria-hidden="true"></span>
+          <span class="texto-verde">Cada parkour concluído vale 1 ponto.</span>
+        </div>
+
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Se o participante não passar de <strong>3 parkours</strong>, pode <span class="palavra-dispensado">dispensar</span>.
+          </span>
+        </div>
+      </section>
+
+      <!-- 9. PVP -->
+      <section id="etapa-9" class="card">
+        <div class="card-cabecalho card-cabecalho-pontos">
+          <div class="card-titulo-grupo">
+            <span class="numero">09</span>
+            <h2 class="nome-etapa-cromatico">PvP</h2>
+          </div>
+          <span class="badge-pontos-direita">
+            <span>PONTOS</span>
+            <strong class="numero-pontos-branco">2+</strong>
+          </span>
+        </div>
+        <p class="linha-negrito">
+          Serão realizadas <strong>4 rodadas</strong> de PvP. Cada rodada vale <strong>0,5 ponto</strong>. Deverá solicitar um <span class="guarda-cromatico">Guarda Suíça/Real</span> para ir as 4 Rodas contra o participante.
+        </p>
+        <ul class="lista-detalhes linha-negrito">
+          <li><strong>Arma usada:</strong> <span class="arma-g360">g360</span></li>
+          <li><strong>Início:</strong> após o timer de <strong>3 segundos</strong>, o PvP é iniciado</li>
+        </ul>
+      </section>
+
+      <!-- 10. CORTE APÓS O PVP -->
+      <section id="etapa-10" class="card card-corte">
+        <div class="card-cabecalho">
+          <span class="numero">10</span>
+          <h2 class="nome-etapa-cromatico">Corte após o PvP</h2>
+        </div>
+        <p class="linha-negrito">Após as quatro rodadas, somente os participantes com <span class="pontos-verdes">6 pontos ou mais</span> poderão continuar.</p>
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Quem tiver <span class="pontos-verdes">menos de 6 pontos</span> será <span class="palavra-dispensado">dispensado</span>.
+          </span>
+        </div>
+      </section>
+
+      <!-- 11. O BATISMO -->
+      <section id="etapa-11" class="card">
+        <div class="card-cabecalho card-cabecalho-pontos">
+          <div class="card-titulo-grupo">
+            <span class="numero">11</span>
+            <h2 class="nome-etapa-cromatico">O Batismo</h2>
+          </div>
+          <span class="badge-pontos-direita">
+            <span>PONTOS</span>
+            <strong class="numero-pontos-branco">1+</strong>
+          </span>
+        </div>
+        <p class="linha-negrito">O <strong class="coroinha-destaque">COROINHA</strong> vai fazer uma marcha até a borda da praia, e todos vão fazer um <strong>Ombro a ombro</strong>. Logo após estarem em formação, o instrutor irá colocar um timer de <strong>7 segundos</strong> para todos atravessarem o mar para se batizarem.</p>
+
+        <div class="bloco-video-etapa luz-cursor-box" data-spotlight>
+          <button type="button" class="video-thumb-card" data-video="imagens/batismo.mp4" data-titulo="O Batismo" aria-label="Reproduzir vídeo O Batismo">
+            <span class="etiqueta-video-real">Vídeo — O Batismo</span>
+            <video src="imagens/batismo.mp4#t=0.1" muted preload="metadata" playsinline></video>
+            <span class="play-minimal-brilhante" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="38" height="38" fill="none">
+                <path d="M8.5 5.8C8.5 4.4 10.05 3.55 11.24 4.3L22.34 11.3C23.45 12 23.45 13.62 22.34 14.32L11.24 21.32C10.05 22.07 8.5 21.22 8.5 19.82V5.8Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Quem não chegar a tempo irá <strong>perder 1 ponto</strong>.
+          </span>
+        </div>
+      </section>
+
+      <!-- 12. MARCHA ATÉ A CAPELA STS -->
+      <section id="etapa-12" class="card">
+        <div class="card-cabecalho">
+          <span class="numero">12</span>
+          <h2 class="nome-etapa-cromatico">Marcha até a Capela STS</h2>
+        </div>
+        <p class="linha-negrito">O <strong class="coroinha-destaque">Coroinha</strong> deverá conduzir os participantes até a Capela, utilizando os comandos de marcha ensinados anteriormente.</p>
+      </section>
+
+      <!-- 13. TEXTO SOBRE A CAPELA -->
+      <section id="etapa-13" class="card">
+        <div class="card-cabecalho card-cabecalho-pontos">
+          <div class="card-titulo-grupo">
+            <span class="numero">13</span>
+            <h2 class="nome-etapa-cromatico">Texto sobre a Capela</h2>
+          </div>
+          <span class="badge-pontos-direita">
+            <span>PONTOS</span>
+            <strong class="numero-pontos-branco">1+</strong>
+          </span>
+        </div>
+        <p class="linha-negrito">Na Capela, o instrutor solicitará um texto de <strong>3 linhas</strong>, com o tema: <strong>“Por que você deseja fazer parte da Capela?”</strong>.</p>
+        <ul class="lista-detalhes bullets-etapa-13">
+          <li>Tempo para escrever: <strong>70 segundos</strong></li>
+          <li>Pontuação: <strong>1 ponto</strong></li>
+          <li>Regra: <strong>qualquer erro gramatical faz o participante não ganhar o ponto</strong></li>
+        </ul>
+      </section>
+
+      <!-- 14. PERGUNTA FINAL -->
+      <section id="etapa-14" class="card">
+        <div class="card-cabecalho card-cabecalho-pontos">
+          <div class="card-titulo-grupo">
+            <span class="numero">14</span>
+            <h2 class="nome-etapa-cromatico">Pergunta final</h2>
+          </div>
+          <span class="badge-pontos-direita">
+            <span>PONTOS</span>
+            <strong class="numero-pontos-branco">1+</strong>
+          </span>
+        </div>
+        <p class="linha-negrito">O instrutor fará uma pergunta sobre a Capela. O participante terá <strong>25 segundos</strong> para responder. A resposta vale <strong>1 ponto</strong>.</p>
+        <div class="faixa-adendo">
+          <span class="texto-adendo adendo-vermelho-puro">
+            Pergunta que o instrutor preferir sobre a Capela.
+          </span>
+        </div>
+
+        <div class="aba-sugestoes-container">
+          <button type="button" class="aba-sugestoes-toggle" aria-expanded="false" aria-controls="painel-sugestoes-14">
+            <span class="titulo-sugestoes-azul">Sugestões perguntas</span>
+            <span class="estado-aba-sugestoes">Abrir / Minimizar</span>
+          </button>
+          <div id="painel-sugestoes-14" class="aba-sugestoes-painel">
+            <div class="aba-sugestoes-inner">
+              <ol class="lista-sugestoes-perguntas">
+                <li>1. qual o nome da placa que tem na capela?</li>
+                <li>2. Qual o nosso Templário?</li>
+                <li>3. Nome do Criador da Capela?</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. APROVAÇÃO FINAL -->
+      <section id="etapa-15" class="card card-aprovacao">
+        <div class="card-cabecalho">
+          <span class="numero numero-verde">15</span>
+          <h2 class="nome-etapa-verde">Aprovação final</h2>
+        </div>
+        <p class="texto-aprovacao-verde">
+          Para ser aprovado no TAF completo, o participante deverá alcançar pelo menos 8 pontos.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>Capela Militar &bull; Script de TAF — Manual dos Instrutores</p>
+      <p class="assinatura-rodape">De: lenne591 &bull; Para: Capela Militar</p>
+    </div>
+  </footer>
+
+  <script>
+    // Luz orgânica que acompanha suavemente o cursor dentro dos quadrantes de comando e vídeo
+    document.querySelectorAll("[data-spotlight]").forEach((box) => {
+      let targetX = box.clientWidth / 2;
+      let targetY = box.clientHeight / 2;
+      let currentX = targetX;
+      let currentY = targetY;
+      let isInside = false;
+      let rafId = null;
+
+      function animate() {
+        currentX += (targetX - currentX) * 0.14;
+        currentY += (targetY - currentY) * 0.14;
+
+        box.style.setProperty("--mx", `${currentX.toFixed(1)}px`);
+        box.style.setProperty("--my", `${currentY.toFixed(1)}px`);
+
+        if (isInside || Math.abs(targetX - currentX) > 0.4 || Math.abs(targetY - currentY) > 0.4) {
+          rafId = requestAnimationFrame(animate);
+        } else {
+          rafId = null;
+        }
+      }
+
+      box.addEventListener("mouseenter", (event) => {
+        const rect = box.getBoundingClientRect();
+        targetX = event.clientX - rect.left;
+        targetY = event.clientY - rect.top;
+        currentX = targetX;
+        currentY = targetY;
+        box.style.setProperty("--mx", `${currentX.toFixed(1)}px`);
+        box.style.setProperty("--my", `${currentY.toFixed(1)}px`);
+        isInside = true;
+        box.classList.add("ativo");
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      });
+
+      box.addEventListener("mousemove", (event) => {
+        const rect = box.getBoundingClientRect();
+        targetX = event.clientX - rect.left;
+        targetY = event.clientY - rect.top;
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      });
+
+      box.addEventListener("mouseleave", () => {
+        isInside = false;
+        box.classList.remove("ativo");
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      });
+    });
+
+    // Mostrar / minimizar respostas da Etapa 03 ao clicar
+    document.querySelectorAll(".resposta-toggle").forEach((botao) => {
+      botao.addEventListener("click", () => {
+        const expanded = botao.getAttribute("aria-expanded") === "true";
+        const proximoEstado = !expanded;
+        botao.setAttribute("aria-expanded", String(proximoEstado));
+
+        const painelId = botao.getAttribute("aria-controls");
+        const painel = painelId ? document.getElementById(painelId) : botao.nextElementSibling;
+        if (painel) {
+          painel.classList.toggle("aberta", proximoEstado);
+        }
+
+        const indicador = botao.querySelector(".indicador-clique");
+        if (indicador) {
+          indicador.textContent = proximoEstado ? "Clique para ocultar" : "Clique para ver";
+        }
+      });
+    });
+
+    // Abrir / minimizar aba de Sugestões de Perguntas na Etapa 14
+    document.querySelectorAll(".aba-sugestoes-toggle").forEach((botao) => {
+      botao.addEventListener("click", () => {
+        const expanded = botao.getAttribute("aria-expanded") === "true";
+        const proximoEstado = !expanded;
+        botao.setAttribute("aria-expanded", String(proximoEstado));
+
+        const painelId = botao.getAttribute("aria-controls");
+        const painel = painelId ? document.getElementById(painelId) : botao.nextElementSibling;
+        if (painel) {
+          painel.classList.toggle("aberta", proximoEstado);
+        }
+
+        const status = botao.querySelector(".estado-aba-sugestoes");
+        if (status) {
+          status.textContent = proximoEstado ? "Minimizar" : "Abrir";
+        }
+      });
+    });
+
+    // Animação de digitação única (sem loop) com cursor piscando ao aparecer para o usuário
+    function iniciarDigitacaoUnica(el) {
+      if (el.dataset.digitado === "1") return;
+      el.dataset.digitado = "1";
+
+      const textoFinal = el.dataset.typewriter || "";
+      el.textContent = "";
+      el.classList.add("digitando");
+
+      let i = 0;
+      const velocidade = 95;
+
+      function escreverProximaLetra() {
+        if (i < textoFinal.length) {
+          el.textContent += textoFinal.charAt(i);
+          i += 1;
+          setTimeout(escreverProximaLetra, velocidade);
+        } else {
+          el.classList.remove("digitando");
+          el.classList.add("concluido");
+        }
+      }
+
+      setTimeout(escreverProximaLetra, 260);
+    }
+
+    const comandosPixel = document.querySelectorAll("[data-typewriter]");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              iniciarDigitacaoUnica(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+
+      comandosPixel.forEach((el) => observer.observe(el));
+    } else {
+      comandosPixel.forEach((el) => iniciarDigitacaoUnica(el));
+    }
+
+    // Modal de vídeo nítido com fundo desfocado + botão fechar / clique fora / ESC
+    const modalVideo = document.getElementById("modal-video-foco");
+    const modalPlayer = document.getElementById("modal-video-player");
+    const modalTitulo = document.getElementById("modal-video-titulo");
+    const btnFecharVideo = document.getElementById("btn-fechar-video");
+
+    function abrirVideoModal(src, titulo) {
+      if (!modalVideo || !modalPlayer) return;
+      modalTitulo.textContent = titulo || "Vídeo";
+      modalPlayer.src = src;
+      modalPlayer.currentTime = 0;
+      modalVideo.classList.add("aberto");
+      modalVideo.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+
+      requestAnimationFrame(() => {
+        modalPlayer.play().catch(() => {});
+      });
+    }
+
+    function fecharVideoModal() {
+      if (!modalVideo || !modalPlayer || !modalVideo.classList.contains("aberto")) return;
+      modalPlayer.pause();
+      modalVideo.classList.remove("aberto");
+      modalVideo.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+
+      setTimeout(() => {
+        if (!modalVideo.classList.contains("aberto")) {
+          modalPlayer.removeAttribute("src");
+          modalPlayer.load();
+        }
+      }, 260);
+    }
+
+    document.querySelectorAll(".video-thumb-card").forEach((cardVideo) => {
+      cardVideo.addEventListener("click", () => {
+        const src = cardVideo.dataset.video;
+        const titulo = cardVideo.dataset.titulo;
+        if (src) abrirVideoModal(src, titulo);
+      });
+    });
+
+    if (btnFecharVideo) {
+      btnFecharVideo.addEventListener("click", fecharVideoModal);
+    }
+
+    document.querySelectorAll("[data-fechar-video]").forEach((el) => {
+      el.addEventListener("click", fecharVideoModal);
+    });
+
+    // Modal de Créditos com fundo desfocado
+    const modalCreditos = document.getElementById("modal-creditos");
+    const btnAbrirCreditos = document.getElementById("btn-abrir-creditos");
+    const btnFecharCreditos = document.getElementById("btn-fechar-creditos");
+
+    function abrirModalCreditos() {
+      if (!modalCreditos) return;
+      modalCreditos.classList.add("aberto");
+      modalCreditos.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function fecharModalCreditos() {
+      if (!modalCreditos || !modalCreditos.classList.contains("aberto")) return;
+      modalCreditos.classList.remove("aberto");
+      modalCreditos.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    if (btnAbrirCreditos) {
+      btnAbrirCreditos.addEventListener("click", abrirModalCreditos);
+    }
+
+    if (btnFecharCreditos) {
+      btnFecharCreditos.addEventListener("click", fecharModalCreditos);
+    }
+
+    document.querySelectorAll("[data-fechar-creditos]").forEach((el) => {
+      el.addEventListener("click", fecharModalCreditos);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        fecharVideoModal();
+        fecharModalCreditos();
+      }
+    });
+  </script>
+</body>
+</html>
