@@ -3,13 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Script de TAF — Capela Militar</title>
+  <title>Script de TAF — Capelania Militar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@700;800;900&family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="plataforma-pendente">
+  <!-- TELA INICIAL DE ESCOLHA DE PLATAFORMA (PC / MOBILE) -->
+  <div id="seletor-plataforma" class="seletor-plataforma aberto" role="dialog" aria-modal="true" aria-labelledby="titulo-seletor-plataforma">
+    <div class="seletor-backdrop"></div>
+    <div class="seletor-caixa">
+      <div class="seletor-cabecalho">
+        <span class="seletor-selo">CAPELANIA MILITAR</span>
+        <h2 id="titulo-seletor-plataforma" class="seletor-titulo">ESCOLHA SUA PLATAFORMA</h2>
+        <p class="seletor-subtitulo">Selecione a visualização ideal para o seu dispositivo</p>
+      </div>
+
+      <div class="seletor-opcoes">
+        <button type="button" class="btn-plataforma" data-escolher-plataforma="pc" aria-label="Entrar no site para Computador">
+          <span class="icone-plataforma-brilhante" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+              <rect x="6" y="8" width="36" height="24" rx="4" stroke="currentColor" stroke-width="2.8" />
+              <path d="M18 39H30M24 32V39" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <strong class="nome-plataforma-btn">COMPUTADOR</strong>
+          <span class="desc-plataforma-btn">Estrutura PC</span>
+        </button>
+
+        <button type="button" class="btn-plataforma" data-escolher-plataforma="mobile" aria-label="Entrar no site para Celular">
+          <span class="icone-plataforma-brilhante" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+              <rect x="14" y="5" width="20" height="38" rx="4.5" stroke="currentColor" stroke-width="2.8" />
+              <circle cx="24" cy="37.5" r="2" fill="currentColor" />
+            </svg>
+          </span>
+          <strong class="nome-plataforma-btn">CELULAR</strong>
+          <span class="desc-plataforma-btn">Estrutura Mobile</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL DE VÍDEO EM FOCO (FORA DOS CARDS PARA NÃO SER DESFOCADO) -->
   <div id="modal-video-foco" class="modal-video-foco" aria-hidden="true">
     <div class="modal-video-backdrop" data-fechar-video></div>
@@ -64,8 +100,16 @@
 
       <div class="topo-textos">
         <h1 class="titulo-real">SCRIPT DE TAF</h1>
-        <p class="subtitulo">DA CAPELA MILITAR</p>
-        <div class="assinatura">De: lenne591 &bull; Para: Capela Militar</div>
+        <div class="subtitulo-adendo-wrap">
+          <span class="linha-adendo-topo" aria-hidden="true"></span>
+          <p class="subtitulo">
+            <span>DA CAPELANIA MILITAR</span>
+            <svg class="cruz-subtitulo" viewBox="0 0 24 30" width="22" height="28" fill="none" aria-hidden="true">
+              <path d="M12 2V28M5 10H19" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" />
+            </svg>
+          </p>
+          <span class="linha-adendo-topo" aria-hidden="true"></span>
+        </div>
       </div>
 
       <div class="topo-brasao-area">
@@ -575,12 +619,51 @@
 
   <footer class="rodape">
     <div class="container">
-      <p>Capela Militar &bull; Script de TAF — Manual dos Instrutores</p>
-      <p class="assinatura-rodape">De: lenne591 &bull; Para: Capela Militar</p>
+      <p>Capelania Militar &bull; Script de TAF — Manual dos Instrutores</p>
+      <button type="button" id="btn-trocar-plataforma" class="btn-trocar-plataforma">
+        Trocar plataforma (PC / Celular)
+      </button>
     </div>
   </footer>
 
   <script>
+    // Seletor inicial de plataforma (PC / Mobile)
+    const seletorPlataforma = document.getElementById("seletor-plataforma");
+    const btnTrocarPlataforma = document.getElementById("btn-trocar-plataforma");
+
+    function aplicarPlataforma(modo) {
+      document.body.classList.remove("plataforma-pendente", "modo-pc", "modo-mobile");
+      document.body.classList.add(modo === "mobile" ? "modo-mobile" : "modo-pc");
+      if (seletorPlataforma) {
+        seletorPlataforma.classList.remove("aberto");
+        seletorPlataforma.setAttribute("aria-hidden", "true");
+      }
+      document.body.style.overflow = "";
+    }
+
+    function abrirSeletorPlataforma() {
+      if (!seletorPlataforma) return;
+      document.body.classList.add("plataforma-pendente");
+      seletorPlataforma.classList.add("aberto");
+      seletorPlataforma.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    if (seletorPlataforma && seletorPlataforma.classList.contains("aberto")) {
+      document.body.style.overflow = "hidden";
+    }
+
+    document.querySelectorAll("[data-escolher-plataforma]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const modo = btn.dataset.escolherPlataforma;
+        aplicarPlataforma(modo);
+      });
+    });
+
+    if (btnTrocarPlataforma) {
+      btnTrocarPlataforma.addEventListener("click", abrirSeletorPlataforma);
+    }
+
     // Luz orgânica que acompanha suavemente o cursor dentro dos quadrantes de comando e vídeo
     document.querySelectorAll("[data-spotlight]").forEach((box) => {
       let targetX = box.clientWidth / 2;
