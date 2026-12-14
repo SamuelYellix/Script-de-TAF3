@@ -22,6 +22,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -29,6 +30,7 @@ body {
   background: radial-gradient(circle at top, #360c14 0%, var(--bg-pagina) 68%);
   color: var(--texto);
   line-height: 1.65;
+  overflow-x: hidden;
 }
 
 /* TELA DE ESCOLHA INICIAL (PC / MOBILE) */
@@ -1652,57 +1654,63 @@ tbody tr:last-child td {
   box-shadow: 0 0 12px rgba(255, 230, 59, 0.55);
 }
 
-/* ESTRUTURA IDEAL PARA TELEMÓVEL (ATIVA NO MODO-MOBILE OU ECRÃS PEQUENOS) */
-body.modo-mobile .topo {
-  width: 100%;
-  padding: 20px 14px;
-}
-
-body.modo-mobile .topo-largo {
+/* ESTRUTURA EXPANDIDA E SEM CORTES PARA CELULAR (QUANDRANTES LIGEIRAMENTE REDUZIDOS E VISÍVEIS) */
+body.modo-mobile .container,
+body.modo-mobile .topo-largo,
+body.modo-mobile .layout-principal {
   width: 100%;
   max-width: 100%;
+  padding-left: 14px;
+  padding-right: 14px;
 }
 
-body.modo-mobile .topo-grade,
-body.modo-mobile .layout-principal {
-  grid-template-columns: 1fr;
+body.modo-mobile .topo {
+  width: 100%;
+  padding: 22px 0;
+}
+
+body.modo-mobile .topo-grade {
+  display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 body.modo-mobile .topo-textos {
   width: 100%;
+  max-width: 100%;
 }
 
 body.modo-mobile .topo-easter-esq {
-  width: 72px;
-  height: 72px;
+  width: 68px;
+  height: 68px;
 }
 
 body.modo-mobile .titulo-real {
-  font-size: clamp(1.65rem, 7.2vw, 2.35rem);
-  letter-spacing: 1.5px;
+  font-size: clamp(1.55rem, 6.8vw, 2.25rem);
+  letter-spacing: 1.2px;
+  max-width: 100%;
 }
 
 body.modo-mobile .subtitulo-adendo-wrap {
   width: 100%;
   max-width: 100%;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 body.modo-mobile .linha-adendo-topo {
-  flex: 1 1 20px;
-  min-width: 18px;
+  flex: 1 1 16px;
+  min-width: 14px;
 }
 
 body.modo-mobile .subtitulo {
-  font-size: clamp(0.76rem, 3.3vw, 1.05rem);
-  letter-spacing: 1px;
-  gap: 6px;
+  font-size: clamp(0.72rem, 3.1vw, 0.98rem);
+  letter-spacing: 0.8px;
+  gap: 5px;
+  max-width: 100%;
 }
 
 body.modo-mobile .subtitulo span {
@@ -1710,8 +1718,8 @@ body.modo-mobile .subtitulo span {
 }
 
 body.modo-mobile .cruz-subtitulo {
-  width: 16px;
-  height: 20px;
+  width: 15px;
+  height: 19px;
 }
 
 body.modo-mobile .topo-brasao-area {
@@ -1720,24 +1728,31 @@ body.modo-mobile .topo-brasao-area {
 }
 
 body.modo-mobile .brasao-capela {
-  width: 128px;
-  max-height: 128px;
+  width: 118px;
+  max-height: 118px;
+}
+
+body.modo-mobile .menu-rapido {
+  width: 100%;
 }
 
 body.modo-mobile .menu-lista {
-  gap: 8px;
-  padding: 10px 4px;
+  gap: 7px;
+  padding: 9px 14px 11px;
 }
 
 body.modo-mobile .menu-lista a {
-  font-size: 0.82rem;
-  padding: 7px 11px;
+  font-size: 0.78rem;
+  padding: 6px 10px;
 }
 
 body.modo-mobile .layout-principal {
-  width: min(620px, 94%);
-  padding: 20px 0 44px;
-  gap: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding-top: 16px;
+  padding-bottom: 42px;
+  gap: 16px;
 }
 
 body.modo-mobile .coluna-lateral-creditos {
@@ -1747,58 +1762,122 @@ body.modo-mobile .coluna-lateral-creditos {
 }
 
 body.modo-mobile .btn-creditos-grande {
-  min-height: 76px;
-  padding: 14px 18px;
-  border-radius: 14px;
-  gap: 3px;
+  width: 100%;
+  min-height: 68px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  gap: 2px;
 }
 
 body.modo-mobile .rotulo-creditos-grande {
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 
 body.modo-mobile .sub-creditos-grande {
-  font-size: 0.94rem;
+  font-size: 0.9rem;
 }
 
 body.modo-mobile .conteudo {
-  gap: 20px;
+  width: 100%;
+  gap: 16px;
 }
 
 body.modo-mobile .card {
-  padding: 18px 16px;
-  border-radius: 14px;
+  width: 100%;
+  padding: 15px 14px;
+  border-radius: 12px;
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.38);
 }
 
 body.modo-mobile .card:hover {
   transform: none;
 }
 
+body.modo-mobile .card-cabecalho {
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+body.modo-mobile .numero {
+  font-size: 1.25rem;
+}
+
 body.modo-mobile .nome-etapa-cromatico,
 body.modo-mobile .nome-etapa-verde {
-  font-size: 1.22rem;
+  font-size: 1.14rem;
+}
+
+body.modo-mobile .card > p,
+body.modo-mobile .lista-detalhes,
+body.modo-mobile .lista-tempos,
+body.modo-mobile .bullet-comando-etapa-3 > li > span:first-child {
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+body.modo-mobile .luz-cursor-box,
+body.modo-mobile .bloco-saudacoes,
+body.modo-mobile .bloco-torre,
+body.modo-mobile .painel-plataforma {
+  padding: 13px 12px;
+  border-radius: 10px;
+}
+
+body.modo-mobile .lista-comandos {
+  padding-left: 16px;
+  gap: 6px;
+  font-size: 0.88rem;
+  word-break: break-word;
+}
+
+body.modo-mobile .bloco-video-etapa {
+  max-width: 100%;
 }
 
 body.modo-mobile .grade-plataformas,
 body.modo-mobile .grade-videos-etapa-2 {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+body.modo-mobile .tabela-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 body.modo-mobile th,
 body.modo-mobile td {
-  padding: 10px 10px;
-  font-size: 0.88rem;
+  padding: 9px 8px;
+  font-size: 0.82rem;
+}
+
+body.modo-mobile .comando-pixel-box {
+  font-size: 1.08rem;
+  padding: 3px 9px;
+  max-width: 100%;
 }
 
 body.modo-mobile .faixa-adendo {
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+  margin-top: 12px;
 }
 
 body.modo-mobile .faixa-adendo::before,
 body.modo-mobile .faixa-adendo::after {
-  width: 48%;
+  width: 44%;
   flex: 0 0 2px;
+}
+
+body.modo-mobile .texto-adendo {
+  font-size: 0.95rem;
+}
+
+body.modo-mobile .rodape {
+  width: 100%;
+  padding: 20px 14px;
 }
 
 @media (max-width: 980px) {
