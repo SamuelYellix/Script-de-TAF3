@@ -10,27 +10,19 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="chave-pendente plataforma-pendente">
-  <!-- TELA INICIAL DE CHAVE DE ACESSO (ESTÉTICA PRETO & VERDE TERMINAL) -->
+  <!-- TELA INICIAL DE CHAVE DE ACESSO MINIMALISTA (PRETO & VERDE + 0101010101) -->
   <div id="seletor-chave" class="seletor-chave aberto" role="dialog" aria-modal="true" aria-labelledby="titulo-seletor-chave">
     <canvas id="matrix-codigo-canvas" class="matrix-codigo-canvas" aria-hidden="true"></canvas>
     <div id="fluxo-codigos-terminal" class="fluxo-codigos-terminal" aria-hidden="true"></div>
     <div class="seletor-chave-backdrop" aria-hidden="true"></div>
 
     <div class="seletor-chave-caixa">
-      <div class="chave-topo-barra">
-        <span class="chave-ponto" aria-hidden="true"></span>
-        <span class="chave-terminal-tag">ROOT://CAPELANIA_MILITAR/AUTH_GATE</span>
-        <span id="badge-tentativas-chave" class="chave-status-badge">3 TENTATIVAS</span>
-      </div>
-
-      <span class="seletor-chave-selo">[ ACESSO RESTRITO • CHAVE DE SEGURANÇA ]</span>
-      <h2 id="titulo-seletor-chave" class="seletor-chave-titulo">DIGITE A CHAVE DE ACESSO</h2>
-      <p class="seletor-chave-subtitulo">Insira a credencial autorizada para prosseguir ao sistema</p>
+      <h2 id="titulo-seletor-chave" class="seletor-chave-titulo">CHAVE DE ACESSO</h2>
+      <span id="badge-tentativas-chave" class="chave-status-badge">3 TENTATIVAS</span>
 
       <form id="form-chave-acesso" class="form-chave-acesso" autocomplete="off">
         <label for="input-chave-acesso" class="sr-only">Chave de acesso</label>
         <div class="campo-chave-wrap">
-          <span class="prefixo-chave" aria-hidden="true">&gt;_</span>
           <input
             type="text"
             id="input-chave-acesso"
@@ -67,18 +59,15 @@
       <!-- ANIMAÇÃO DE ACESSO LIBERADO -->
       <div id="overlay-acesso-liberado" class="overlay-acesso-liberado" aria-hidden="true">
         <div class="liberado-pulso-anel" aria-hidden="true"></div>
-        <span class="liberado-tag">[ AUTH_OK • TOKEN VERIFICADO ]</span>
         <p id="texto-liberado-animado" class="texto-liberado-animado"></p>
       </div>
-
-      <!-- TELA VERMELHA DE BLOQUEIO APÓS 3 ERROS -->
-      <div id="overlay-acesso-negado" class="overlay-acesso-negado" role="alert" aria-hidden="true">
-        <div class="negado-selo-alerta">[ ERRO 403 • TENTATIVAS ESGOTADAS ]</div>
-        <h3 class="negado-titulo">VOCÊ NÃO TEM ACESSO</h3>
-        <p class="negado-mensagem">SOMENTE INSTRUTOR</p>
-        <p class="negado-detalhe">As 3 tentativas de autenticação foram utilizadas. Sessão bloqueada por segurança.</p>
-      </div>
     </div>
+  </div>
+
+  <!-- TELA VERMELHA DE BLOQUEIO APÓS 3 ERROS -->
+  <div id="overlay-acesso-negado" class="overlay-acesso-negado" role="alert" aria-hidden="true">
+    <h3 class="negado-titulo">VOCÊ NÃO TEM ACESSO</h3>
+    <p class="negado-mensagem">SOMENTE INSTRUTOR</p>
   </div>
 
   <!-- TELA INICIAL DE ESCOLHA DE PLATAFORMA (PC / MOBILE) -->
@@ -701,7 +690,6 @@
     const CHAVE_CORRETA = "TAF.2387421KJFCDEV";
     const MAX_TENTATIVAS = 3;
 
-    // Tela de chave de acesso (estética preto & verde com 0101010101 e códigos passando)
     const seletorChave = document.getElementById("seletor-chave");
     const formChaveAcesso = document.getElementById("form-chave-acesso");
     const inputChaveAcesso = document.getElementById("input-chave-acesso");
@@ -716,46 +704,62 @@
     const fluxoCodigosTerminal = document.getElementById("fluxo-codigos-terminal");
     const matrixCanvas = document.getElementById("matrix-codigo-canvas");
 
+    const seletorPlataforma = document.getElementById("seletor-plataforma");
+    const btnTrocarPlataforma = document.getElementById("btn-trocar-plataforma");
+    const modalVideo = document.getElementById("modal-video-foco");
+    const modalPlayer = document.getElementById("modal-video-player");
+    const modalTitulo = document.getElementById("modal-video-titulo");
+    const btnFecharVideo = document.getElementById("btn-fechar-video");
+    const modalCreditos = document.getElementById("modal-creditos");
+    const btnAbrirCreditos = document.getElementById("btn-abrir-creditos");
+    const btnFecharCreditos = document.getElementById("btn-fechar-creditos");
+
     let tentativasRestantes = MAX_TENTATIVAS;
     let chaveBloqueada = false;
     let chaveLiberada = false;
     let matrixRafId = null;
 
-    // Seletor inicial de plataforma (PC / Mobile)
-    const seletorPlataforma = document.getElementById("seletor-plataforma");
-    const btnTrocarPlataforma = document.getElementById("btn-trocar-plataforma");
+    function atualizarTravaScroll() {
+      const temOverlayAtivo =
+        (seletorChave && seletorChave.classList.contains("aberto")) ||
+        (seletorPlataforma && seletorPlataforma.classList.contains("aberto")) ||
+        (overlayAcessoNegado && overlayAcessoNegado.classList.contains("visivel")) ||
+        (modalVideo && modalVideo.classList.contains("aberto")) ||
+        (modalCreditos && modalCreditos.classList.contains("aberto"));
 
-    function travarScroll() {
-      document.body.style.overflow = "hidden";
+      document.body.style.overflow = temOverlayAtivo ? "hidden" : "";
     }
 
-    function destravarScroll() {
-      document.body.style.overflow = "";
+    function fecharTelaChave() {
+      if (!seletorChave) return;
+      seletorChave.classList.remove("aberto");
+      seletorChave.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("chave-pendente");
+      matrixRafId = null;
+      atualizarTravaScroll();
     }
 
     function abrirSeletorPlataforma() {
+      fecharTelaChave();
       if (!seletorPlataforma) return;
       document.body.classList.add("plataforma-pendente");
       seletorPlataforma.classList.add("aberto");
       seletorPlataforma.setAttribute("aria-hidden", "false");
-      travarScroll();
+      atualizarTravaScroll();
     }
 
     function aplicarPlataforma(modo) {
+      fecharTelaChave();
       document.body.classList.remove("plataforma-pendente", "modo-pc", "modo-mobile");
       document.body.classList.add(modo === "mobile" ? "modo-mobile" : "modo-pc");
       if (seletorPlataforma) {
         seletorPlataforma.classList.remove("aberto");
         seletorPlataforma.setAttribute("aria-hidden", "true");
       }
-      if (!document.body.classList.contains("chave-pendente")) {
-        destravarScroll();
-      }
+      atualizarTravaScroll();
     }
 
-    if (seletorChave && seletorChave.classList.contains("aberto")) {
-      travarScroll();
-    }
+    atualizarTravaScroll();
 
     // Chuva binária 0101010101 no canvas
     function iniciarMatrixBinario() {
@@ -881,27 +885,27 @@
         if (i < mensagem.length) {
           textoLiberadoAnimado.textContent += mensagem.charAt(i);
           i += 1;
-          setTimeout(digitar, 48);
+          setTimeout(digitar, 42);
         } else {
-          setTimeout(aoConcluir, 1150);
+          setTimeout(aoConcluir, 900);
         }
       }
 
-      setTimeout(digitar, 140);
+      setTimeout(digitar, 120);
     }
 
     function exibirTelaNegadoDefinitivo() {
       chaveBloqueada = true;
       atualizarBadgeTentativas();
-      if (inputChaveAcesso) inputChaveAcesso.disabled = true;
-      if (btnOlhinhoChave) btnOlhinhoChave.disabled = true;
-      const btnValidar = document.getElementById("btn-validar-chave");
-      if (btnValidar) btnValidar.disabled = true;
-
+      if (seletorChave) {
+        seletorChave.classList.remove("aberto");
+        seletorChave.setAttribute("aria-hidden", "true");
+      }
       if (overlayAcessoNegado) {
         overlayAcessoNegado.classList.add("visivel");
         overlayAcessoNegado.setAttribute("aria-hidden", "false");
       }
+      atualizarTravaScroll();
     }
 
     if (formChaveAcesso && inputChaveAcesso) {
@@ -914,18 +918,12 @@
         if (digitada === CHAVE_CORRETA) {
           chaveLiberada = true;
           feedbackChaveAcesso.textContent = "";
-          feedbackChaveAcesso.className = "feedback-chave-acesso sucesso";
           inputChaveAcesso.disabled = true;
           if (btnOlhinhoChave) btnOlhinhoChave.disabled = true;
           const btnValidar = document.getElementById("btn-validar-chave");
           if (btnValidar) btnValidar.disabled = true;
 
           animarMensagemLiberado("ACESSO LIBERADO, BEM VINDO INSTRUTOR", () => {
-            document.body.classList.remove("chave-pendente");
-            if (seletorChave) {
-              seletorChave.classList.remove("aberto");
-              seletorChave.setAttribute("aria-hidden", "true");
-            }
             abrirSeletorPlataforma();
           });
         } else {
@@ -939,7 +937,7 @@
           } else {
             atualizarBadgeTentativas();
             feedbackChaveAcesso.className = "feedback-chave-acesso erro";
-            feedbackChaveAcesso.textContent = `CHAVE INVÁLIDA! Restam ${tentativasRestantes} ${
+            feedbackChaveAcesso.textContent = `Chave incorreta. Restam ${tentativasRestantes} ${
               tentativasRestantes === 1 ? "tentativa" : "tentativas"
             }.`;
             inputChaveAcesso.focus();
@@ -949,14 +947,19 @@
     }
 
     document.querySelectorAll("[data-escolher-plataforma]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         const modo = btn.dataset.escolherPlataforma;
         aplicarPlataforma(modo);
       });
     });
 
     if (btnTrocarPlataforma) {
-      btnTrocarPlataforma.addEventListener("click", abrirSeletorPlataforma);
+      btnTrocarPlataforma.addEventListener("click", (e) => {
+        e.preventDefault();
+        abrirSeletorPlataforma();
+      });
     }
 
     // Luz orgânica que acompanha suavemente o cursor dentro dos quadrantes de comando e vídeo
@@ -1095,11 +1098,6 @@
     }
 
     // Modal de vídeo nítido com fundo desfocado + botão fechar / clique fora / ESC
-    const modalVideo = document.getElementById("modal-video-foco");
-    const modalPlayer = document.getElementById("modal-video-player");
-    const modalTitulo = document.getElementById("modal-video-titulo");
-    const btnFecharVideo = document.getElementById("btn-fechar-video");
-
     function abrirVideoModal(src, titulo) {
       if (!modalVideo || !modalPlayer) return;
       modalTitulo.textContent = titulo || "Vídeo";
@@ -1107,7 +1105,7 @@
       modalPlayer.currentTime = 0;
       modalVideo.classList.add("aberto");
       modalVideo.setAttribute("aria-hidden", "false");
-      travarScroll();
+      atualizarTravaScroll();
 
       requestAnimationFrame(() => {
         modalPlayer.play().catch(() => {});
@@ -1119,20 +1117,20 @@
       modalPlayer.pause();
       modalVideo.classList.remove("aberto");
       modalVideo.setAttribute("aria-hidden", "true");
-      if (!document.body.classList.contains("chave-pendente") && !document.body.classList.contains("plataforma-pendente")) {
-        destravarScroll();
-      }
+      atualizarTravaScroll();
 
       setTimeout(() => {
         if (!modalVideo.classList.contains("aberto")) {
           modalPlayer.removeAttribute("src");
           modalPlayer.load();
         }
-      }, 260);
+      }, 220);
     }
 
     document.querySelectorAll(".video-thumb-card").forEach((cardVideo) => {
-      cardVideo.addEventListener("click", () => {
+      cardVideo.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         const src = cardVideo.dataset.video;
         const titulo = cardVideo.dataset.titulo;
         if (src) abrirVideoModal(src, titulo);
@@ -1148,28 +1146,26 @@
     });
 
     // Modal de Créditos com fundo desfocado
-    const modalCreditos = document.getElementById("modal-creditos");
-    const btnAbrirCreditos = document.getElementById("btn-abrir-creditos");
-    const btnFecharCreditos = document.getElementById("btn-fechar-creditos");
-
     function abrirModalCreditos() {
       if (!modalCreditos) return;
       modalCreditos.classList.add("aberto");
       modalCreditos.setAttribute("aria-hidden", "false");
-      travarScroll();
+      atualizarTravaScroll();
     }
 
     function fecharModalCreditos() {
       if (!modalCreditos || !modalCreditos.classList.contains("aberto")) return;
       modalCreditos.classList.remove("aberto");
       modalCreditos.setAttribute("aria-hidden", "true");
-      if (!document.body.classList.contains("chave-pendente") && !document.body.classList.contains("plataforma-pendente")) {
-        destravarScroll();
-      }
+      atualizarTravaScroll();
     }
 
     if (btnAbrirCreditos) {
-      btnAbrirCreditos.addEventListener("click", abrirModalCreditos);
+      btnAbrirCreditos.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        abrirModalCreditos();
+      });
     }
 
     if (btnFecharCreditos) {

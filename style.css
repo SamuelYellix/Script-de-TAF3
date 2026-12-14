@@ -22,7 +22,7 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -30,7 +30,16 @@ body {
   background: radial-gradient(circle at top, #360c14 0%, var(--bg-pagina) 68%);
   color: var(--texto);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+button,
+a,
+.video-thumb-card,
+.btn-creditos-grande,
+.btn-plataforma,
+.menu-lista a {
+  touch-action: manipulation;
 }
 
 .sr-only {
@@ -54,21 +63,20 @@ body {
   position: fixed;
   inset: 0;
   z-index: 250;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   padding: 20px;
   background-color: #020804;
   opacity: 0;
-  visibility: hidden;
   pointer-events: none;
   overflow: hidden;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .seletor-chave.aberto {
+  display: flex;
   opacity: 1;
-  visibility: visible;
   pointer-events: auto;
 }
 
@@ -267,21 +275,20 @@ body {
   position: absolute;
   inset: 0;
   z-index: 10;
-  display: flex;
+  display: none;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 20px;
   background: rgba(2, 16, 8, 0.98);
   opacity: 0;
-  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.22s ease, visibility 0.22s ease;
+  transition: opacity 0.22s ease;
 }
 
 .overlay-acesso-liberado.visivel {
+  display: flex;
   opacity: 1;
-  visibility: visible;
   pointer-events: auto;
 }
 
@@ -330,15 +337,13 @@ body {
   text-align: center;
   background: radial-gradient(circle at center, #7f0816 0%, #260206 75%, #100002 100%);
   opacity: 0;
-  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
+  transition: opacity 0.25s ease;
 }
 
 .overlay-acesso-negado.visivel {
   display: flex;
   opacity: 1;
-  visibility: visible;
   pointer-events: auto;
 }
 
@@ -369,15 +374,13 @@ body {
   justify-content: center;
   padding: 20px;
   opacity: 0;
-  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.22s ease, visibility 0.22s ease;
+  transition: opacity 0.22s ease;
 }
 
 .seletor-plataforma.aberto {
   display: flex;
   opacity: 1;
-  visibility: visible;
   pointer-events: auto;
 }
 
@@ -697,7 +700,7 @@ body {
 .menu-rapido {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 40;
   background-color: rgba(18, 7, 9, 0.96);
   border-bottom: 1.5px solid var(--amarelo-vivo);
   backdrop-filter: blur(8px);
@@ -707,6 +710,7 @@ body {
   display: flex;
   gap: 10px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 10px 0 12px;
   scrollbar-width: thin;
   scrollbar-color: var(--amarelo-vivo) rgba(255, 230, 59, 0.14);
@@ -729,6 +733,8 @@ body {
 
 .menu-lista a {
   flex: 0 0 auto;
+  position: relative;
+  z-index: 2;
   text-decoration: none;
   color: var(--amarelo-vivo);
   font-weight: 700;
@@ -760,6 +766,7 @@ body {
 .coluna-lateral-creditos {
   position: sticky;
   top: 84px;
+  z-index: 15;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1125,7 +1132,7 @@ body {
 
 .bloco-video-etapa .video-thumb-card {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   margin-top: 0;
 }
 
@@ -1160,7 +1167,7 @@ body {
 
 .grade-videos-etapa-2 {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 16px;
@@ -1169,6 +1176,7 @@ body {
 
 .video-thumb-card {
   position: relative;
+  z-index: 4;
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -1205,7 +1213,7 @@ body {
   position: absolute;
   top: 8px;
   left: 8px;
-  z-index: 3;
+  z-index: 5;
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.6px;
@@ -1233,7 +1241,7 @@ body {
   filter:
     drop-shadow(0 0 8px rgba(255, 230, 59, 0.85))
     drop-shadow(0 0 16px rgba(255, 214, 10, 0.6));
-  z-index: 3;
+  z-index: 5;
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease, filter 0.24s ease;
   pointer-events: none;
 }
@@ -1251,20 +1259,19 @@ body {
 .modal-video-foco {
   position: fixed;
   inset: 0;
-  z-index: 100;
-  display: flex;
+  z-index: 120;
+  display: none;
   align-items: center;
   justify-content: center;
   padding: 18px;
   opacity: 0;
-  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.24s ease, visibility 0.24s ease;
+  transition: opacity 0.24s ease;
 }
 
 .modal-video-foco.aberto {
+  display: flex;
   opacity: 1;
-  visibility: visible;
   pointer-events: auto;
 }
 
@@ -1285,9 +1292,9 @@ body {
   border-radius: 14px;
   padding: 12px;
   box-shadow: 0 22px 60px rgba(0, 0, 0, 0.9), 0 0 24px rgba(255, 46, 67, 0.3);
-  transform: scale(0.9) translateY(14px);
+  transform: scale(0.95) translateY(10px);
   opacity: 0;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
   will-change: transform, opacity;
 }
 
@@ -2065,6 +2072,7 @@ body.modo-mobile .brasao-capela {
 
 body.modo-mobile .menu-rapido {
   width: 100%;
+  z-index: 40;
 }
 
 body.modo-mobile .menu-lista {
@@ -2074,7 +2082,7 @@ body.modo-mobile .menu-lista {
 
 body.modo-mobile .menu-lista a {
   font-size: 0.78rem;
-  padding: 6px 10px;
+  padding: 7px 11px;
 }
 
 body.modo-mobile .layout-principal {
@@ -2090,6 +2098,7 @@ body.modo-mobile .coluna-lateral-creditos {
   position: static;
   min-height: auto;
   width: 100%;
+  z-index: 15;
 }
 
 body.modo-mobile .btn-creditos-grande {
