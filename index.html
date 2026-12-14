@@ -70,624 +70,9 @@
     <p class="negado-mensagem">SOMENTE INSTRUTOR</p>
   </div>
 
-  <!-- TELA INICIAL DE ESCOLHA DE PLATAFORMA (PC / MOBILE) -->
-  <div id="seletor-plataforma" class="seletor-plataforma" role="dialog" aria-modal="true" aria-labelledby="titulo-seletor-plataforma">
-    <div class="seletor-backdrop"></div>
-    <div class="seletor-caixa">
-      <div class="seletor-cabecalho">
-        <span class="seletor-selo">CAPELANIA MILITAR</span>
-        <h2 id="titulo-seletor-plataforma" class="seletor-titulo">ESCOLHA SUA PLATAFORMA</h2>
-        <p class="seletor-subtitulo">Selecione a visualização ideal para o seu dispositivo</p>
-      </div>
-
-      <div class="seletor-opcoes">
-        <button type="button" class="btn-plataforma" data-escolher-plataforma="pc" aria-label="Entrar no site para Computador">
-          <span class="icone-plataforma-brilhante" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
-              <rect x="6" y="8" width="36" height="24" rx="4" stroke="currentColor" stroke-width="2.8" />
-              <path d="M18 39H30M24 32V39" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
-            </svg>
-          </span>
-          <strong class="nome-plataforma-btn">COMPUTADOR</strong>
-          <span class="desc-plataforma-btn">Estrutura PC</span>
-        </button>
-
-        <button type="button" class="btn-plataforma" data-escolher-plataforma="mobile" aria-label="Entrar no site para Celular">
-          <span class="icone-plataforma-brilhante" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
-              <rect x="14" y="5" width="20" height="38" rx="4.5" stroke="currentColor" stroke-width="2.8" />
-              <circle cx="24" cy="37.5" r="2" fill="currentColor" />
-            </svg>
-          </span>
-          <strong class="nome-plataforma-btn">CELULAR</strong>
-          <span class="desc-plataforma-btn">Estrutura Mobile</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL DE VÍDEO EM FOCO (FORA DOS CARDS PARA NÃO SER DESFOCADO) -->
-  <div id="modal-video-foco" class="modal-video-foco" aria-hidden="true">
-    <div class="modal-video-backdrop" data-fechar-video></div>
-    <div class="modal-video-caixa" role="dialog" aria-modal="true" aria-label="Reprodutor de vídeo">
-      <div class="modal-video-topo">
-        <span id="modal-video-titulo" class="modal-video-titulo">Vídeo</span>
-        <button type="button" id="btn-fechar-video" class="btn-fechar-video" aria-label="Fechar vídeo">
-          ✕ Fechar
-        </button>
-      </div>
-      <video id="modal-video-player" controls playsinline></video>
-    </div>
-  </div>
-
-  <!-- MODAL DE CRÉDITOS EM FOCO COM FUNDO DESFOCADO -->
-  <div id="modal-creditos" class="modal-video-foco" aria-hidden="true">
-    <div class="modal-video-backdrop" data-fechar-creditos></div>
-    <div class="modal-video-caixa modal-creditos-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-creditos-titulo">
-      <div class="modal-video-topo">
-        <span id="modal-creditos-titulo" class="modal-video-titulo">Créditos do Projeto</span>
-        <button type="button" id="btn-fechar-creditos" class="btn-fechar-video" aria-label="Fechar créditos">
-          ✕ Fechar
-        </button>
-      </div>
-      <div class="creditos-corpo">
-        <ul class="lista-creditos">
-          <li>
-            <span class="cargo-credito">Script e Organização/Escrita por:</span>
-            <strong class="nome-credito">lenne591</strong>
-          </li>
-          <li>
-            <span class="cargo-credito">Estrutura do Site e Customização por:</span>
-            <strong class="nome-credito">Stock_Samuel</strong>
-          </li>
-          <li>
-            <span class="cargo-credito">Clipes feito por:</span>
-            <strong class="nome-credito">biel_05201</strong>
-          </li>
-        </ul>
-        <div class="creditos-imagem-area">
-          <img src="imagens/bolin.webp" alt="Bolin — Capela Militar" class="imagem-creditos-bolin" />
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <header class="topo">
-    <div class="container topo-largo topo-grade">
-      <div class="topo-easter-esq" aria-label="Easter egg">
-        <img src="imagens/stop.png" alt="Stop" class="easter-stop-img" />
-      </div>
-
-      <div class="topo-textos">
-        <h1 class="titulo-real">SCRIPT DE TAF</h1>
-        <div class="subtitulo-adendo-wrap">
-          <span class="linha-adendo-topo" aria-hidden="true"></span>
-          <p class="subtitulo">
-            <span>DA CAPELANIA MILITAR</span>
-            <svg class="cruz-subtitulo" viewBox="0 0 24 30" width="22" height="28" fill="none" aria-hidden="true">
-              <path d="M12 2V28M5 10H19" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" />
-            </svg>
-          </p>
-          <span class="linha-adendo-topo" aria-hidden="true"></span>
-        </div>
-      </div>
-
-      <div class="topo-brasao-area">
-        <img src="imagens/capela.webp" alt="Brasão da Capela Militar" class="brasao-capela" />
-      </div>
-    </div>
-  </header>
-
-  <nav class="menu-rapido" aria-label="Navegação das etapas">
-    <div class="container menu-lista">
-      <a href="#etapa-1">1. Organização</a>
-      <a href="#etapa-2">2. Marcha</a>
-      <a href="#etapa-3">3. Perguntas</a>
-      <a href="#etapa-4">4. Saudações e STS</a>
-      <a href="#etapa-5">5. JJs</a>
-      <a href="#etapa-6">6. Volvers</a>
-      <a href="#etapa-7">7. Formação</a>
-      <a href="#etapa-8">8. Parkours</a>
-      <a href="#etapa-9">9. PvP</a>
-      <a href="#etapa-10">10. Corte</a>
-      <a href="#etapa-11">11. Batismo</a>
-      <a href="#etapa-12">12. Capela STS</a>
-      <a href="#etapa-13">13. Texto</a>
-      <a href="#etapa-14">14. Pergunta Final</a>
-      <a href="#etapa-15">15. Aprovação</a>
-    </div>
-  </nav>
-
-  <div class="container layout-principal">
-    <aside class="coluna-lateral-creditos" aria-label="Créditos do projeto">
-      <button type="button" id="btn-abrir-creditos" class="btn-creditos-grande" aria-haspopup="dialog" aria-controls="modal-creditos">
-        <span class="rotulo-creditos-grande">CRÉDITOS</span>
-        <span class="sub-creditos-grande">Alta Cúpula</span>
-      </button>
-    </aside>
-
-    <main class="conteudo">
-      <!-- 1. ORGANIZAÇÃO INICIAL -->
-      <section id="etapa-1" class="card">
-        <div class="card-cabecalho">
-          <span class="numero">01</span>
-          <h2 class="nome-etapa-cromatico">Organização inicial</h2>
-        </div>
-        <p class="linha-negrito">Fale o código apenas <strong>3 vezes</strong> na call e mande os participantes irem para a frente da Capela. Informe que todos devem ir de <strong>Boina</strong>.</p>
-        <p class="linha-negrito">No início do TAF, escolha um <strong class="coroinha-destaque">Coroinha</strong> para organizar a fila dos participantes.</p>
-        <p class="linha-tempo-comando">
-          <span class="tempo-fila-vermelho">Tempo para organizar a fila:</span>
-          <span class="comando-pixel-box" data-typewriter=";cd 175"></span>
-        </p>
-      </section>
-
-      <!-- 2. MARCHA -->
-      <section id="etapa-2" class="card">
-        <div class="card-cabecalho">
-          <span class="numero">02</span>
-          <h2 class="nome-etapa-cromatico">Marcha</h2>
-        </div>
-        <p class="linha-negrito">Após a organização, o <strong class="coroinha-destaque">Coroinha</strong> fará a marcha até a ponte. Os auxiliares estão permitidos a atrapalhar a marcha; a cada toque que o <strong class="coroinha-destaque">Coroinha</strong> fizer, todos deverão pagar <strong>10 JJs</strong> quando chegarem na ponte, além de <strong>10 JJs</strong> a cada erro do <strong class="coroinha-destaque">Coroinha</strong>.</p>
-
-        <div class="bloco-comandos luz-cursor-box" data-spotlight>
-          <p class="rotulo">Os comandos devem ser:</p>
-          <ul class="lista-comandos">
-            <li>ATENÇÃO FIÉIS, PREPARAR PARA MARCHAR!</li>
-            <li>ATENÇÃO FIÉIS, MARCHEM!</li>
-            <li>ATENÇÃO FIÉIS, AUTO!</li>
-          </ul>
-
-          <div class="grade-videos-etapa-2">
-            <button type="button" class="video-thumb-card" data-video="imagens/clone.mp4" data-titulo="1. ;clone" aria-label="Reproduzir vídeo ;clone">
-              <span class="etiqueta-video-real">1. ;clone</span>
-              <video src="imagens/clone.mp4#t=0.1" muted preload="metadata" playsinline></video>
-              <span class="play-minimal-brilhante" aria-hidden="true">
-                <svg viewBox="0 0 28 28" width="38" height="38" fill="none">
-                  <path d="M8.5 5.8C8.5 4.4 10.05 3.55 11.24 4.3L22.34 11.3C23.45 12 23.45 13.62 22.34 14.32L11.24 21.32C10.05 22.07 8.5 21.22 8.5 19.82V5.8Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
-                </svg>
-              </span>
-            </button>
-
-            <button type="button" class="video-thumb-card" data-video="imagens/escudo.mp4" data-titulo="2. Escudo Divisonal" aria-label="Reproduzir vídeo Escudo Divisonal">
-              <span class="etiqueta-video-real">2. Escudo Divisonal</span>
-              <video src="imagens/escudo.mp4#t=0.1" muted preload="metadata" playsinline></video>
-              <span class="play-minimal-brilhante" aria-hidden="true">
-                <svg viewBox="0 0 28 28" width="38" height="38" fill="none">
-                  <path d="M8.5 5.8C8.5 4.4 10.05 3.55 11.24 4.3L22.34 11.3C23.45 12 23.45 13.62 22.34 14.32L11.24 21.32C10.05 22.07 8.5 21.22 8.5 19.82V5.8Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
-                </svg>
-              </span>
-            </button>
-          </div>
-        </div>
-
-        <div class="faixa-adendo">
-          <span class="texto-adendo">
-            Somente a Primeira marcha poderá atrapalhar o <strong class="coroinha-destaque">COROINHA!</strong>
-          </span>
-        </div>
-
-        <ul class="lista-adendos-vermelhos">
-          <li class="adendo-bullet-vermelho">
-            <strong>Formas de Atrapalhar a marcha do COROINHA!:</strong>
-          </li>
-          <li class="adendo-bullet-vermelho">
-            Com comando <span class="comando-pixel-box" data-typewriter=";clone"></span>
-          </li>
-          <li class="adendo-bullet-vermelho">
-            Entra na frente com o Escudo Divisonal.
-          </li>
-        </ul>
-
-        <div class="faixa-adendo">
-          <span class="texto-adendo">
-            Expliquem como deve ser escrito. Se o <strong class="coroinha-destaque">COROINHA!</strong> errar os comandos <strong>2 vezes</strong>, ele será <span class="palavra-dispensado">dispensado</span>.
-          </span>
-        </div>
-      </section>
-
-      <!-- 3. PERGUNTAS INICIAIS -->
-      <section id="etapa-3" class="card">
-        <div class="card-cabecalho">
-          <span class="numero">03</span>
-          <h2 class="nome-etapa-cromatico">Perguntas iniciais</h2>
-        </div>
-        <p class="linha-negrito">Após chegar à ponte, o instrutor fará <strong>duas perguntas</strong> para os participantes. Cada resposta terá um tempo para cada plataforma: separe os <strong>Consoles</strong> do resto — serão duas perguntas para os Consoles e duas para o restante.</p>
-
-        <ul class="bullet-comando-etapa-3">
-          <li>
-            <span>Peça que os participantes respondam as perguntas à seguir com o seguinte comando</span>
-            <span class="comando-pixel-box" data-typewriter=";titler"></span>
-          </li>
-        </ul>
-
-        <div class="grade-plataformas">
-          <article class="painel-plataforma">
-            <div class="painel-topo">
-              <h3>Consoles</h3>
-              <span class="badge-tempo-loop">60 segundos</span>
-            </div>
-            <ol class="lista-perguntas">
-              <li>
-                <span class="pergunta-amarela">Qual é o nome do Criador da Capela?</span>
-                <button type="button" class="resposta-toggle" aria-expanded="false" aria-controls="resp-c1">
-                  <span class="label-resposta">Resposta</span>
-                  <span class="indicador-clique">Clique para ver</span>
-                </button>
-                <div id="resp-c1" class="resposta-painel">
-                  <div class="resposta-painel-inner">
-                    <div class="valor-resposta vermelho-brilhante">thayllersb.</div>
-                  </div>
-                </div>
-              </li>
-              <li>
-                <span class="pergunta-amarela">Qual é o jeito correto de falar a patente de Comandante da Capela?</span>
-                <button type="button" class="resposta-toggle" aria-expanded="false" aria-controls="resp-c2">
-                  <span class="label-resposta">Resposta</span>
-                  <span class="indicador-clique">Clique para ver</span>
-                </button>
-                <div id="resp-c2" class="resposta-painel">
-                  <div class="resposta-painel-inner">
-                    <div class="valor-resposta vermelho-brilhante">Capelão-Mor.</div>
-                  </div>
-                </div>
-              </li>
-            </ol>
-          </article>
-
-          <article class="painel-plataforma">
-            <div class="painel-topo">
-              <h3>PC e Mobile</h3>
-              <span class="badge-tempo-loop">25 segundos</span>
-            </div>
-            <ol class="lista-perguntas">
-              <li>
-                <span class="pergunta-amarela">Quais são os templários da nossa Capelania Militar?</span>
-                <button type="button" class="resposta-toggle" aria-expanded="false" aria-controls="resp-p1">
-                  <span class="label-resposta">Resposta</span>
-                  <span class="indicador-clique">Clique para ver</span>
-                </button>
-                <div id="resp-p1" class="resposta-painel">
-                  <div class="resposta-painel-inner">
-                    <div class="valor-resposta vermelho-brilhante"><em>Non nobis Domine... ("Não para nós, mas para a glória de Teu Nome")</em></div>
-                  </div>
-                </div>
-              </li>
-              <li>
-                <span class="pergunta-amarela">Quais são os nomes do Comandante e do Subcomandante da Capelania Militar?</span>
-                <button type="button" class="resposta-toggle" aria-expanded="false" aria-controls="resp-p2">
-                  <span class="label-resposta">Resposta</span>
-                  <span class="indicador-clique">Clique para ver</span>
-                </button>
-                <div id="resp-p2" class="resposta-painel">
-                  <div class="resposta-painel-inner">
-                    <div class="valor-resposta vermelho-brilhante">lenne591 e Juninhodel33.</div>
-                  </div>
-                </div>
-              </li>
-            </ol>
-          </article>
-        </div>
-
-        <div class="faixa-adendo">
-          <span class="texto-adendo">
-            Se acertar as duas perguntas, fica. Se errar uma pergunta, deverá ser <span class="palavra-dispensado">dispensado</span>.
-          </span>
-        </div>
-      </section>
-
-      <!-- 4. SAUDAÇÕES E STS -->
-      <section id="etapa-4" class="card">
-        <div class="card-cabecalho">
-          <span class="numero">04</span>
-          <h2 class="nome-etapa-cromatico">Saudações e STS</h2>
-        </div>
-        <p>Depois das perguntas, todos deverão retornar ao portão da igreja e realizar as saudações:</p>
-        <div class="bloco-saudacoes">
-          <p class="saudacao-vermelha">“Saudações, senhor Capelão.”</p>
-          <p class="saudacao-amarela">“Saudações, senhores Capelães.”</p>
-        </div>
-        <p class="linha-negrito">
-          Quem errar as saudações será <span class="palavra-dispensado">dispensado</span>. Quem acertar deverá realizar o <strong>STS</strong> e permanecer em formação.
-        </p>
-      </section>
-
-      <!-- 5. JJS -->
-      <section id="etapa-5" class="card">
-        <div class="card-cabecalho card-cabecalho-pontos">
-          <div class="card-titulo-grupo">
-            <span class="numero">05</span>
-            <h2 class="nome-etapa-cromatico">JJS</h2>
-          </div>
-          <span class="badge-pontos-direita">
-            <span>PONTOS</span>
-            <strong class="numero-pontos-branco">1+</strong>
-          </span>
-        </div>
-        <p class="linha-negrito">Quando todos estiverem no <strong>STS</strong>, o instrutor dará início ao <strong>JJS</strong>. Quem concluir dentro do tempo estabelecido receberá <strong>1 ponto</strong>. Quem não concluir dentro do tempo será <span class="palavra-dispensado">dispensado</span>.</p>
-
-        <div class="tabela-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>Plataforma</th>
-                <th>Quantidade</th>
-                <th>Tempo limite</th>
-                <th>Pontuação</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Mobile</td>
-                <td>165 JJ’s</td>
-                <td>140 segundos</td>
-                <td>1 ponto</td>
-              </tr>
-              <tr>
-                <td>Consoles</td>
-                <td>220 JJ’s</td>
-                <td>170 segundos</td>
-                <td>1 ponto</td>
-              </tr>
-              <tr>
-                <td>PC</td>
-                <td>140 JJ’s</td>
-                <td>145 segundos</td>
-                <td>1 ponto</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- 6. VOLVERS -->
-      <section id="etapa-6" class="card">
-        <div class="card-cabecalho card-cabecalho-pontos">
-          <div class="card-titulo-grupo">
-            <span class="numero">06</span>
-            <h2 class="nome-etapa-cromatico">Volvers</h2>
-          </div>
-          <span class="badge-pontos-direita">
-            <span>PONTOS</span>
-            <strong class="numero-pontos-branco">1+</strong>
-          </span>
-        </div>
-        <p class="linha-negrito">Serão realizados <strong>7 Volvers escritos</strong>. Durante essa etapa, <strong>haverá comandos falsos</strong>.</p>
-        <div class="faixa-adendo">
-          <span class="texto-adendo">
-            Ao atingir <strong>2 erros</strong>, o participante será <span class="palavra-dispensado">dispensado</span>.
-          </span>
-        </div>
-        <div class="faixa-adendo">
-          <span class="texto-adendo">
-            Caso errar <strong>1 volver</strong> não receberá ponto.
-          </span>
-        </div>
-      </section>
-
-      <!-- 7. FORMAÇÃO E MARCHA -->
-      <section id="etapa-7" class="card">
-        <div class="card-cabecalho">
-          <span class="numero">07</span>
-          <h2 class="nome-etapa-cromatico">Formação e marcha</h2>
-        </div>
-        <p class="linha-negrito">Após essa etapa, o <strong class="coroinha-destaque">Coroinha</strong> deverá organizar os participantes <strong>restantes em fila única no portão da igreja e anunciar os comandos abaixo</strong>, exatamente nesta ordem:</p>
-        <div class="bloco-comandos luz-cursor-box" data-spotlight>
-          <p class="rotulo">Os comandos devem ser:</p>
-          <ul class="lista-comandos">
-            <li>ATENÇÃO FIÉIS, PREPARAR PARA MARCHAR!</li>
-            <li>ATENÇÃO FIÉIS, MARCHEM!</li>
-            <li>ATENÇÃO FIÉIS, AUTO!</li>
-          </ul>
-        </div>
-        <p class="linha-negrito">Os comandos devem ser escritos em <strong>letras maiúsculas</strong>, com <strong>vírgula depois de “FIÉIS”</strong>. Em seguida, o grupo deverá marchar até os parkours.</p>
-        <div class="faixa-adendo">
-          <span class="texto-adendo">
-            Se o <strong class="coroinha-destaque">COROINHA!</strong> errar os comandos <strong>2 vezes</strong>, será <span class="palavra-dispensado">dispensado</span>.
-          </span>
-        </div>
-      </section>
-
-      <!-- 8. PARKOURS -->
-      <section id="etapa-8" class="card">
-        <div class="card-cabecalho card-cabecalho-pontos">
-          <div class="card-titulo-grupo">
-            <span class="numero">08</span>
-            <h2 class="nome-etapa-cromatico">Parkours</h2>
-          </div>
-          <span class="badge-pontos-direita">
-            <span>PONTOS</span>
-            <strong class="numero-pontos-branco">4+</strong>
-          </span>
-        </div>
-        <ul class="lista-tempos linha-negrito">
-          <li><strong>Parkour 1:</strong> 6 segundos</li>
-          <li><strong>Parkour 2:</strong> 7 segundos</li>
-          <li><strong>Parkour 3:</strong> 5 segundos</li>
-          <li><strong>Parkour 4:</strong> 5 segundos</li>
-        </ul>
-
-        <div class="bloco-torre">
-          <span class="rotulo-torre linha-negrito"><strong>Torre:</strong></span>
-          <div class="chave-torre" aria-hidden="true">{</div>
-          <div class="plataformas-torre">
-            <div class="item-torre">
-              <span class="grad-cinza-pc">PC/CONSOLE</span>: <span class="linha-negrito"><strong>5 segundos</strong></span>
-            </div>
-            <div class="item-torre">
-              <span class="grad-cinza-mobile">MOBILES</span>: <span class="linha-negrito"><strong>7 segundos</strong></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="adendo-verde-barra">
-          <span class="barra-verde" aria-hidden="true"></span>
-          <span class="texto-verde">Cada parkour concluído vale 1 ponto.</span>
-        </div>
-
-        <div class="faixa-adendo">
-          <span class="texto-adendo">
-            Se o participante não passar de <strong>3 parkours</strong>, pode <span class="palavra-dispensado">dispensar</span>.
-          </span>
-        </div>
-      </section>
-
-      <!-- 9. PVP -->
-      <section id="etapa-9" class="card">
-        <div class="card-cabecalho card-cabecalho-pontos">
-          <div class="card-titulo-grupo">
-            <span class="numero">09</span>
-            <h2 class="nome-etapa-cromatico">PvP</h2>
-          </div>
-          <span class="badge-pontos-direita">
-            <span>PONTOS</span>
-            <strong class="numero-pontos-branco">2+</strong>
-          </span>
-        </div>
-        <p class="linha-negrito">
-          Serão realizadas <strong>4 rodadas</strong> de PvP. Cada rodada vale <strong>0,5 ponto</strong>. Deverá solicitar um <span class="guarda-cromatico">Guarda Suíça/Real</span> para ir as 4 Rodas contra o participante.
-        </p>
-        <ul class="lista-detalhes linha-negrito">
-          <li><strong>Arma usada:</strong> <span class="arma-g360">g360</span></li>
-          <li><strong>Início:</strong> após o timer de <strong>3 segundos</strong>, o PvP é iniciado</li>
-        </ul>
-      </section>
-
-      <!-- 10. CORTE APÓS O PVP -->
-      <section id="etapa-10" class="card card-corte">
-        <div class="card-cabecalho">
-          <span class="numero">10</span>
-          <h2 class="nome-etapa-cromatico">Corte após o PvP</h2>
-        </div>
-        <p class="linha-negrito">Após as quatro rodadas, somente os participantes com <span class="pontos-verdes">6 pontos ou mais</span> poderão continuar.</p>
-        <div class="faixa-adendo">
-          <span class="texto-adendo">
-            Quem tiver <span class="pontos-verdes">menos de 6 pontos</span> será <span class="palavra-dispensado">dispensado</span>.
-          </span>
-        </div>
-      </section>
-
-      <!-- 11. O BATISMO -->
-      <section id="etapa-11" class="card">
-        <div class="card-cabecalho card-cabecalho-pontos">
-          <div class="card-titulo-grupo">
-            <span class="numero">11</span>
-            <h2 class="nome-etapa-cromatico">O Batismo</h2>
-          </div>
-          <span class="badge-pontos-direita">
-            <span>PONTOS</span>
-            <strong class="numero-pontos-branco">1+</strong>
-          </span>
-        </div>
-        <p class="linha-negrito">O <strong class="coroinha-destaque">COROINHA</strong> vai fazer uma marcha até a borda da praia, e todos vão fazer um <strong>Ombro a ombro</strong>. Logo após estarem em formação, o instrutor irá colocar um timer de <strong>7 segundos</strong> para todos atravessarem o mar para se batizarem.</p>
-
-        <div class="bloco-video-etapa luz-cursor-box" data-spotlight>
-          <button type="button" class="video-thumb-card" data-video="imagens/batismo.mp4" data-titulo="O Batismo" aria-label="Reproduzir vídeo O Batismo">
-            <span class="etiqueta-video-real">Vídeo — O Batismo</span>
-            <video src="imagens/batismo.mp4#t=0.1" muted preload="metadata" playsinline></video>
-            <span class="play-minimal-brilhante" aria-hidden="true">
-              <svg viewBox="0 0 28 28" width="38" height="38" fill="none">
-                <path d="M8.5 5.8C8.5 4.4 10.05 3.55 11.24 4.3L22.34 11.3C23.45 12 23.45 13.62 22.34 14.32L11.24 21.32C10.05 22.07 8.5 21.22 8.5 19.82V5.8Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </button>
-        </div>
-
-        <div class="faixa-adendo">
-          <span class="texto-adendo">
-            Quem não chegar a tempo irá <strong>perder 1 ponto</strong>.
-          </span>
-        </div>
-      </section>
-
-      <!-- 12. MARCHA ATÉ A CAPELA STS -->
-      <section id="etapa-12" class="card">
-        <div class="card-cabecalho">
-          <span class="numero">12</span>
-          <h2 class="nome-etapa-cromatico">Marcha até a Capela STS</h2>
-        </div>
-        <p class="linha-negrito">O <strong class="coroinha-destaque">Coroinha</strong> deverá conduzir os participantes até a Capela, utilizando os comandos de marcha ensinados anteriormente.</p>
-      </section>
-
-      <!-- 13. TEXTO SOBRE A CAPELA -->
-      <section id="etapa-13" class="card">
-        <div class="card-cabecalho card-cabecalho-pontos">
-          <div class="card-titulo-grupo">
-            <span class="numero">13</span>
-            <h2 class="nome-etapa-cromatico">Texto sobre a Capela</h2>
-          </div>
-          <span class="badge-pontos-direita">
-            <span>PONTOS</span>
-            <strong class="numero-pontos-branco">1+</strong>
-          </span>
-        </div>
-        <p class="linha-negrito">Na Capela, o instrutor solicitará um texto de <strong>3 linhas</strong>, com o tema: <strong>“Por que você deseja fazer parte da Capela?”</strong>.</p>
-        <ul class="lista-detalhes bullets-etapa-13">
-          <li>Tempo para escrever: <strong>70 segundos</strong></li>
-          <li>Pontuação: <strong>1 ponto</strong></li>
-          <li>Regra: <strong>qualquer erro gramatical faz o participante não ganhar o ponto</strong></li>
-        </ul>
-      </section>
-
-      <!-- 14. PERGUNTA FINAL -->
-      <section id="etapa-14" class="card">
-        <div class="card-cabecalho card-cabecalho-pontos">
-          <div class="card-titulo-grupo">
-            <span class="numero">14</span>
-            <h2 class="nome-etapa-cromatico">Pergunta final</h2>
-          </div>
-          <span class="badge-pontos-direita">
-            <span>PONTOS</span>
-            <strong class="numero-pontos-branco">1+</strong>
-          </span>
-        </div>
-        <p class="linha-negrito">O instrutor fará uma pergunta sobre a Capela. O participante terá <strong>25 segundos</strong> para responder. A resposta vale <strong>1 ponto</strong>.</p>
-        <div class="faixa-adendo">
-          <span class="texto-adendo adendo-vermelho-puro">
-            Pergunta que o instrutor preferir sobre a Capela.
-          </span>
-        </div>
-
-        <div class="aba-sugestoes-container">
-          <button type="button" class="aba-sugestoes-toggle" aria-expanded="false" aria-controls="painel-sugestoes-14">
-            <span class="titulo-sugestoes-azul">Sugestões perguntas</span>
-            <span class="estado-aba-sugestoes">Abrir / Minimizar</span>
-          </button>
-          <div id="painel-sugestoes-14" class="aba-sugestoes-painel">
-            <div class="aba-sugestoes-inner">
-              <ol class="lista-sugestoes-perguntas">
-                <li>1. qual o nome da placa que tem na capela?</li>
-                <li>2. Qual o nosso Templário?</li>
-                <li>3. Nome do Criador da Capela?</li>
-              </ol>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 15. APROVAÇÃO FINAL -->
-      <section id="etapa-15" class="card card-aprovacao">
-        <div class="card-cabecalho">
-          <span class="numero numero-verde">15</span>
-          <h2 class="nome-etapa-verde">Aprovação final</h2>
-        </div>
-        <p class="texto-aprovacao-verde">
-          Para ser aprovado no TAF completo, o participante deverá alcançar pelo menos 8 pontos.
-        </p>
-      </section>
-    </main>
-  </div>
-
-  <footer class="rodape">
-    <div class="container">
-      <p>Capelania Militar &bull; Script de TAF — Manual dos Instrutores</p>
-      <button type="button" id="btn-trocar-plataforma" class="btn-trocar-plataforma">
-        Trocar plataforma (PC / Celular)
-      </button>
-    </div>
-  </footer>
+  <script id="conteudo-cifrado" type="application/json">{"v": 1, "iter": 600000, "salt": "JG8mIevpnV3Sq3snValjdw==", "iv": "xwJKTUX2zKON8u1H", "dados": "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"}</script>
 
   <script>
-    const CHAVE_CORRETA = "TAF.2387421KJFCDEV";
     const MAX_TENTATIVAS = 3;
 
     const seletorChave = document.getElementById("seletor-chave");
@@ -704,20 +89,22 @@
     const fluxoCodigosTerminal = document.getElementById("fluxo-codigos-terminal");
     const matrixCanvas = document.getElementById("matrix-codigo-canvas");
 
-    const seletorPlataforma = document.getElementById("seletor-plataforma");
-    const btnTrocarPlataforma = document.getElementById("btn-trocar-plataforma");
-    const modalVideo = document.getElementById("modal-video-foco");
-    const modalPlayer = document.getElementById("modal-video-player");
-    const modalTitulo = document.getElementById("modal-video-titulo");
-    const btnFecharVideo = document.getElementById("btn-fechar-video");
-    const modalCreditos = document.getElementById("modal-creditos");
-    const btnAbrirCreditos = document.getElementById("btn-abrir-creditos");
-    const btnFecharCreditos = document.getElementById("btn-fechar-creditos");
+    let seletorPlataforma = null;
+    let btnTrocarPlataforma = null;
+    let modalVideo = null;
+    let modalPlayer = null;
+    let modalTitulo = null;
+    let btnFecharVideo = null;
+    let modalCreditos = null;
+    let btnAbrirCreditos = null;
+    let btnFecharCreditos = null;
 
     let tentativasRestantes = MAX_TENTATIVAS;
     let chaveBloqueada = false;
     let chaveLiberada = false;
     let matrixRafId = null;
+    let verificando = false;
+    const dadosCifrados = document.getElementById("conteudo-cifrado");
 
     function atualizarTravaScroll() {
       const temOverlayAtivo =
@@ -760,6 +147,48 @@
     }
 
     atualizarTravaScroll();
+
+    function base64ParaBytes(texto) {
+      const bin = atob(texto);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function decifrarConteudo(chave) {
+      if (!window.crypto || !crypto.subtle) throw new Error("sem-crypto");
+      const pacote = JSON.parse(dadosCifrados.textContent);
+      const material = await crypto.subtle.importKey("raw", new TextEncoder().encode(chave), "PBKDF2", false, ["deriveKey"]);
+      const chaveAes = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: base64ParaBytes(pacote.salt), iterations: pacote.iter, hash: "SHA-256" },
+        material,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+      const aberto = await crypto.subtle.decrypt({ name: "AES-GCM", iv: base64ParaBytes(pacote.iv) }, chaveAes, base64ParaBytes(pacote.dados));
+      return new TextDecoder().decode(aberto);
+    }
+
+    function montarAplicacao(htmlApp) {
+      if (seletorPlataforma || !dadosCifrados) return;
+      const modelo = document.createElement("template");
+      modelo.innerHTML = htmlApp;
+      document.body.insertBefore(modelo.content, dadosCifrados);
+      dadosCifrados.remove();
+
+      seletorPlataforma = document.getElementById("seletor-plataforma");
+      btnTrocarPlataforma = document.getElementById("btn-trocar-plataforma");
+      modalVideo = document.getElementById("modal-video-foco");
+      modalPlayer = document.getElementById("modal-video-player");
+      modalTitulo = document.getElementById("modal-video-titulo");
+      btnFecharVideo = document.getElementById("btn-fechar-video");
+      modalCreditos = document.getElementById("modal-creditos");
+      btnAbrirCreditos = document.getElementById("btn-abrir-creditos");
+      btnFecharCreditos = document.getElementById("btn-fechar-creditos");
+
+      iniciarAplicacao();
+    }
 
     // Chuva binária 0101010101 no canvas
     function iniciarMatrixBinario() {
@@ -909,19 +338,38 @@
     }
 
     if (formChaveAcesso && inputChaveAcesso) {
-      formChaveAcesso.addEventListener("submit", (event) => {
+      formChaveAcesso.addEventListener("submit", async (event) => {
         event.preventDefault();
-        if (chaveBloqueada || chaveLiberada) return;
+        if (chaveBloqueada || chaveLiberada || verificando) return;
 
         const digitada = inputChaveAcesso.value.trim();
+        if (!digitada) return;
 
-        if (digitada === CHAVE_CORRETA) {
+        verificando = true;
+        let htmlApp = null;
+        let semCripto = false;
+        try {
+          htmlApp = await decifrarConteudo(digitada);
+        } catch (erro) {
+          semCripto = Boolean(erro && erro.message === "sem-crypto");
+        }
+        verificando = false;
+
+        if (semCripto) {
+          feedbackChaveAcesso.className = "feedback-chave-acesso erro";
+          feedbackChaveAcesso.textContent = "Abra o site por um endereço seguro (https://) para validar a chave.";
+          return;
+        }
+
+        if (htmlApp !== null) {
           chaveLiberada = true;
           feedbackChaveAcesso.textContent = "";
           inputChaveAcesso.disabled = true;
           if (btnOlhinhoChave) btnOlhinhoChave.disabled = true;
           const btnValidar = document.getElementById("btn-validar-chave");
           if (btnValidar) btnValidar.disabled = true;
+
+          montarAplicacao(htmlApp);
 
           animarMensagemLiberado("ACESSO LIBERADO, BEM VINDO INSTRUTOR", () => {
             abrirSeletorPlataforma();
@@ -946,6 +394,7 @@
       });
     }
 
+    function iniciarAplicacao() {
     document.querySelectorAll("[data-escolher-plataforma]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.preventDefault();
@@ -1182,6 +631,7 @@
         fecharModalCreditos();
       }
     });
+    }
   </script>
 </body>
 </html>

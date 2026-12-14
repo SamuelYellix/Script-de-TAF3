@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Script de TAF — Capelania Militar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@700;800;900&family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="chave-pendente plataforma-pendente">
+  <!-- TELA INICIAL DE CHAVE DE ACESSO MINIMALISTA (PRETO & VERDE + 0101010101) -->
+  <div id="seletor-chave" class="seletor-chave aberto" role="dialog" aria-modal="true" aria-labelledby="titulo-seletor-chave">
+    <canvas id="matrix-codigo-canvas" class="matrix-codigo-canvas" aria-hidden="true"></canvas>
+    <div id="fluxo-codigos-terminal" class="fluxo-codigos-terminal" aria-hidden="true"></div>
+    <div class="seletor-chave-backdrop" aria-hidden="true"></div>
+
+    <div class="seletor-chave-caixa">
+      <h2 id="titulo-seletor-chave" class="seletor-chave-titulo">CHAVE DE ACESSO</h2>
+      <span id="badge-tentativas-chave" class="chave-status-badge">3 TENTATIVAS</span>
+
+      <form id="form-chave-acesso" class="form-chave-acesso" autocomplete="off">
+        <label for="input-chave-acesso" class="sr-only">Chave de acesso</label>
+        <div class="campo-chave-wrap">
+          <input
+            type="text"
+            id="input-chave-acesso"
+            class="input-chave-grande"
+            placeholder="EX: TAF.XXXXXXXXXXXXXXX"
+            spellcheck="false"
+            required
+          />
+          <button
+            type="button"
+            id="btn-olhinho-chave"
+            class="btn-olhinho-chave"
+            aria-pressed="false"
+            aria-label="Ocultar ou mostrar o que está escrito na chave"
+            title="Esconder / Mostrar chave"
+          >
+            <svg id="icone-olho-aberto" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+              <path d="M2.5 12C4.6 7.8 8 5.5 12 5.5C16 5.5 19.4 7.8 21.5 12C19.4 16.2 16 18.5 12 18.5C8 18.5 4.6 16.2 2.5 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <svg id="icone-olho-fechado" class="oculto" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+              <path d="M3 3L21 21M10.6 10.7A2.8 2.8 0 0 0 13.3 13.4M9.9 5.7A10.7 10.7 0 0 1 12 5.5C16 5.5 19.4 7.8 21.5 12A12.3 12.3 0 0 1 17.8 16.4M6.6 6.7A12.2 12.2 0 0 0 2.5 12C4.6 16.2 8 18.5 12 18.5A10.4 10.4 0 0 0 15.6 17.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <button type="submit" id="btn-validar-chave" class="btn-validar-chave">
+          VALIDAR CHAVE
+        </button>
+      </form>
+
+      <p id="feedback-chave-acesso" class="feedback-chave-acesso" role="status" aria-live="polite"></p>
+
+      <!-- ANIMAÇÃO DE ACESSO LIBERADO -->
+      <div id="overlay-acesso-liberado" class="overlay-acesso-liberado" aria-hidden="true">
+        <div class="liberado-pulso-anel" aria-hidden="true"></div>
+        <p id="texto-liberado-animado" class="texto-liberado-animado"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELA VERMELHA DE BLOQUEIO APÓS 3 ERROS -->
+  <div id="overlay-acesso-negado" class="overlay-acesso-negado" role="alert" aria-hidden="true">
+    <h3 class="negado-titulo">VOCÊ NÃO TEM ACESSO</h3>
+    <p class="negado-mensagem">SOMENTE INSTRUTOR</p>
+  </div>
+
+  <template id="tpl-app">
+  <!-- TELA INICIAL DE ESCOLHA DE PLATAFORMA (PC / MOBILE) -->
+  <div id="seletor-plataforma" class="seletor-plataforma" role="dialog" aria-modal="true" aria-labelledby="titulo-seletor-plataforma">
+    <div class="seletor-backdrop"></div>
+    <div class="seletor-caixa">
+      <div class="seletor-cabecalho">
+        <span class="seletor-selo">CAPELANIA MILITAR</span>
+        <h2 id="titulo-seletor-plataforma" class="seletor-titulo">ESCOLHA SUA PLATAFORMA</h2>
+        <p class="seletor-subtitulo">Selecione a visualização ideal para o seu dispositivo</p>
+      </div>
+
+      <div class="seletor-opcoes">
+        <button type="button" class="btn-plataforma" data-escolher-plataforma="pc" aria-label="Entrar no site para Computador">
+          <span class="icone-plataforma-brilhante" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+              <rect x="6" y="8" width="36" height="24" rx="4" stroke="currentColor" stroke-width="2.8" />
+              <path d="M18 39H30M24 32V39" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <strong class="nome-plataforma-btn">COMPUTADOR</strong>
+          <span class="desc-plataforma-btn">Estrutura PC</span>
+        </button>
+
+        <button type="button" class="btn-plataforma" data-escolher-plataforma="mobile" aria-label="Entrar no site para Celular">
+          <span class="icone-plataforma-brilhante" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+              <rect x="14" y="5" width="20" height="38" rx="4.5" stroke="currentColor" stroke-width="2.8" />
+              <circle cx="24" cy="37.5" r="2" fill="currentColor" />
+            </svg>
+          </span>
+          <strong class="nome-plataforma-btn">CELULAR</strong>
+          <span class="desc-plataforma-btn">Estrutura Mobile</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE VÍDEO EM FOCO (FORA DOS CARDS PARA NÃO SER DESFOCADO) -->
+  <div id="modal-video-foco" class="modal-video-foco" aria-hidden="true">
+    <div class="modal-video-backdrop" data-fechar-video></div>
+    <div class="modal-video-caixa" role="dialog" aria-modal="true" aria-label="Reprodutor de vídeo">
+      <div class="modal-video-topo">
+        <span id="modal-video-titulo" class="modal-video-titulo">Vídeo</span>
+        <button type="button" id="btn-fechar-video" class="btn-fechar-video" aria-label="Fechar vídeo">
+          ✕ Fechar
+        </button>
+      </div>
+      <video id="modal-video-player" controls playsinline></video>
+    </div>
+  </div>
+
+  <!-- MODAL DE CRÉDITOS EM FOCO COM FUNDO DESFOCADO -->
+  <div id="modal-creditos" class="modal-video-foco" aria-hidden="true">
+    <div class="modal-video-backdrop" data-fechar-creditos></div>
+    <div class="modal-video-caixa modal-creditos-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-creditos-titulo">
+      <div class="modal-video-topo">
+        <span id="modal-creditos-titulo" class="modal-video-titulo">Créditos do Projeto</span>
+        <button type="button" id="btn-fechar-creditos" class="btn-fechar-video" aria-label="Fechar créditos">
+          ✕ Fechar
+        </button>
+      </div>
+      <div class="creditos-corpo">
+        <ul class="lista-creditos">
+          <li>
+            <span class="cargo-credito">Script e Organização/Escrita por:</span>
+            <strong class="nome-credito">lenne591</strong>
+          </li>
+          <li>
+            <span class="cargo-credito">Estrutura do Site e Customização por:</span>
+            <strong class="nome-credito">Stock_Samuel</strong>
+          </li>
+          <li>
+            <span class="cargo-credito">Clipes feito por:</span>
+            <strong class="nome-credito">biel_05201</strong>
+          </li>
+        </ul>
+        <div class="creditos-imagem-area">
+          <img src="imagens/bolin.webp" alt="Bolin — Capela Militar" class="imagem-creditos-bolin" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="topo">
+    <div class="container topo-largo topo-grade">
+      <div class="topo-easter-esq" aria-label="Easter egg">
+        <img src="imagens/stop.png" alt="Stop" class="easter-stop-img" />
+      </div>
+
+      <div class="topo-textos">
+        <h1 class="titulo-real">SCRIPT DE TAF</h1>
+        <div class="subtitulo-adendo-wrap">
+          <span class="linha-adendo-topo" aria-hidden="true"></span>
+          <p class="subtitulo">
+            <span>DA CAPELANIA MILITAR</span>
+            <svg class="cruz-subtitulo" viewBox="0 0 24 30" width="22" height="28" fill="none" aria-hidden="true">
+              <path d="M12 2V28M5 10H19" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" />
+            </svg>
+          </p>
+          <span class="linha-adendo-topo" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="topo-brasao-area">
+        <img src="imagens/capela.webp" alt="Brasão da Capela Militar" class="brasao-capela" />
+      </div>
+    </div>
+  </header>
+
+  <nav class="menu-rapido" aria-label="Navegação das etapas">
+    <div class="container menu-lista">
+      <a href="#etapa-1">1. Organização</a>
+      <a href="#etapa-2">2. Marcha</a>
+      <a href="#etapa-3">3. Perguntas</a>
+      <a href="#etapa-4">4. Saudações e STS</a>
+      <a href="#etapa-5">5. JJs</a>
+      <a href="#etapa-6">6. Volvers</a>
+      <a href="#etapa-7">7. Formação</a>
+      <a href="#etapa-8">8. Parkours</a>
+      <a href="#etapa-9">9. PvP</a>
+      <a href="#etapa-10">10. Corte</a>
+      <a href="#etapa-11">11. Batismo</a>
+      <a href="#etapa-12">12. Capela STS</a>
+      <a href="#etapa-13">13. Texto</a>
+      <a href="#etapa-14">14. Pergunta Final</a>
+      <a href="#etapa-15">15. Aprovação</a>
+    </div>
+  </nav>
+
+  <div class="container layout-principal">
+    <aside class="coluna-lateral-creditos" aria-label="Créditos do projeto">
+      <button type="button" id="btn-abrir-creditos" class="btn-creditos-grande" aria-haspopup="dialog" aria-controls="modal-creditos">
+        <span class="rotulo-creditos-grande">CRÉDITOS</span>
+        <span class="sub-creditos-grande">Alta Cúpula</span>
+      </button>
+    </aside>
+
+    <main class="conteudo">
+      <!-- 1. ORGANIZAÇÃO INICIAL -->
+      <section id="etapa-1" class="card">
+        <div class="card-cabecalho">
+          <span class="numero">01</span>
+          <h2 class="nome-etapa-cromatico">Organização inicial</h2>
+        </div>
+        <p class="linha-negrito">Fale o código apenas <strong>3 vezes</strong> na call e mande os participantes irem para a frente da Capela. Informe que todos devem ir de <strong>Boina</strong>.</p>
+        <p class="linha-negrito">No início do TAF, escolha um <strong class="coroinha-destaque">Coroinha</strong> para organizar a fila dos participantes.</p>
+        <p class="linha-tempo-comando">
+          <span class="tempo-fila-vermelho">Tempo para organizar a fila:</span>
+          <span class="comando-pixel-box" data-typewriter=";cd 175"></span>
+        </p>
+      </section>
+
+      <!-- 2. MARCHA -->
+      <section id="etapa-2" class="card">
+        <div class="card-cabecalho">
+          <span class="numero">02</span>
+          <h2 class="nome-etapa-cromatico">Marcha</h2>
+        </div>
+        <p class="linha-negrito">Após a organização, o <strong class="coroinha-destaque">Coroinha</strong> fará a marcha até a ponte. Os auxiliares estão permitidos a atrapalhar a marcha; a cada toque que o <strong class="coroinha-destaque">Coroinha</strong> fizer, todos deverão pagar <strong>10 JJs</strong> quando chegarem na ponte, além de <strong>10 JJs</strong> a cada erro do <strong class="coroinha-destaque">Coroinha</strong>.</p>
+
+        <div class="bloco-comandos luz-cursor-box" data-spotlight>
+          <p class="rotulo">Os comandos devem ser:</p>
+          <ul class="lista-comandos">
+            <li>ATENÇÃO FIÉIS, PREPARAR PARA MARCHAR!</li>
+            <li>ATENÇÃO FIÉIS, MARCHEM!</li>
+            <li>ATENÇÃO FIÉIS, AUTO!</li>
+          </ul>
+
+          <div class="grade-videos-etapa-2">
+            <button type="button" class="video-thumb-card" data-video="imagens/clone.mp4" data-titulo="1. ;clone" aria-label="Reproduzir vídeo ;clone">
+              <span class="etiqueta-video-real">1. ;clone</span>
+              <video src="imagens/clone.mp4#t=0.1" muted preload="metadata" playsinline></video>
+              <span class="play-minimal-brilhante" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="38" height="38" fill="none">
+                  <path d="M8.5 5.8C8.5 4.4 10.05 3.55 11.24 4.3L22.34 11.3C23.45 12 23.45 13.62 22.34 14.32L11.24 21.32C10.05 22.07 8.5 21.22 8.5 19.82V5.8Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="video-thumb-card" data-video="imagens/escudo.mp4" data-titulo="2. Escudo Divisonal" aria-label="Reproduzir vídeo Escudo Divisonal">
+              <span class="etiqueta-video-real">2. Escudo Divisonal</span>
+              <video src="imagens/escudo.mp4#t=0.1" muted preload="metadata" playsinline></video>
+              <span class="play-minimal-brilhante" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="38" height="38" fill="none">
+                  <path d="M8.5 5.8C8.5 4.4 10.05 3.55 11.24 4.3L22.34 11.3C23.45 12 23.45 13.62 22.34 14.32L11.24 21.32C10.05 22.07 8.5 21.22 8.5 19.82V5.8Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Somente a Primeira marcha poderá atrapalhar o <strong class="coroinha-destaque">COROINHA!</strong>
+          </span>
+        </div>
+
+        <ul class="lista-adendos-vermelhos">
+          <li class="adendo-bullet-vermelho">
+            <strong>Formas de Atrapalhar a marcha do COROINHA!:</strong>
+          </li>
+          <li class="adendo-bullet-vermelho">
+            Com comando <span class="comando-pixel-box" data-typewriter=";clone"></span>
+          </li>
+          <li class="adendo-bullet-vermelho">
+            Entra na frente com o Escudo Divisonal.
+          </li>
+        </ul>
+
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Expliquem como deve ser escrito. Se o <strong class="coroinha-destaque">COROINHA!</strong> errar os comandos <strong>2 vezes</strong>, ele será <span class="palavra-dispensado">dispensado</span>.
+          </span>
+        </div>
+      </section>
+
+      <!-- 3. PERGUNTAS INICIAIS -->
+      <section id="etapa-3" class="card">
+        <div class="card-cabecalho">
+          <span class="numero">03</span>
+          <h2 class="nome-etapa-cromatico">Perguntas iniciais</h2>
+        </div>
+        <p class="linha-negrito">Após chegar à ponte, o instrutor fará <strong>duas perguntas</strong> para os participantes. Cada resposta terá um tempo para cada plataforma: separe os <strong>Consoles</strong> do resto — serão duas perguntas para os Consoles e duas para o restante.</p>
+
+        <ul class="bullet-comando-etapa-3">
+          <li>
+            <span>Peça que os participantes respondam as perguntas à seguir com o seguinte comando</span>
+            <span class="comando-pixel-box" data-typewriter=";titler"></span>
+          </li>
+        </ul>
+
+        <div class="grade-plataformas">
+          <article class="painel-plataforma">
+            <div class="painel-topo">
+              <h3>Consoles</h3>
+              <span class="badge-tempo-loop">60 segundos</span>
+            </div>
+            <ol class="lista-perguntas">
+              <li>
+                <span class="pergunta-amarela">Qual é o nome do Criador da Capela?</span>
+                <button type="button" class="resposta-toggle" aria-expanded="false" aria-controls="resp-c1">
+                  <span class="label-resposta">Resposta</span>
+                  <span class="indicador-clique">Clique para ver</span>
+                </button>
+                <div id="resp-c1" class="resposta-painel">
+                  <div class="resposta-painel-inner">
+                    <div class="valor-resposta vermelho-brilhante">thayllersb.</div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <span class="pergunta-amarela">Qual é o jeito correto de falar a patente de Comandante da Capela?</span>
+                <button type="button" class="resposta-toggle" aria-expanded="false" aria-controls="resp-c2">
+                  <span class="label-resposta">Resposta</span>
+                  <span class="indicador-clique">Clique para ver</span>
+                </button>
+                <div id="resp-c2" class="resposta-painel">
+                  <div class="resposta-painel-inner">
+                    <div class="valor-resposta vermelho-brilhante">Capelão-Mor.</div>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="painel-plataforma">
+            <div class="painel-topo">
+              <h3>PC e Mobile</h3>
+              <span class="badge-tempo-loop">25 segundos</span>
+            </div>
+            <ol class="lista-perguntas">
+              <li>
+                <span class="pergunta-amarela">Quais são os templários da nossa Capelania Militar?</span>
+                <button type="button" class="resposta-toggle" aria-expanded="false" aria-controls="resp-p1">
+                  <span class="label-resposta">Resposta</span>
+                  <span class="indicador-clique">Clique para ver</span>
+                </button>
+                <div id="resp-p1" class="resposta-painel">
+                  <div class="resposta-painel-inner">
+                    <div class="valor-resposta vermelho-brilhante"><em>Non nobis Domine... ("Não para nós, mas para a glória de Teu Nome")</em></div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <span class="pergunta-amarela">Quais são os nomes do Comandante e do Subcomandante da Capelania Militar?</span>
+                <button type="button" class="resposta-toggle" aria-expanded="false" aria-controls="resp-p2">
+                  <span class="label-resposta">Resposta</span>
+                  <span class="indicador-clique">Clique para ver</span>
+                </button>
+                <div id="resp-p2" class="resposta-painel">
+                  <div class="resposta-painel-inner">
+                    <div class="valor-resposta vermelho-brilhante">lenne591 e Juninhodel33.</div>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Se acertar as duas perguntas, fica. Se errar uma pergunta, deverá ser <span class="palavra-dispensado">dispensado</span>.
+          </span>
+        </div>
+      </section>
+
+      <!-- 4. SAUDAÇÕES E STS -->
+      <section id="etapa-4" class="card">
+        <div class="card-cabecalho">
+          <span class="numero">04</span>
+          <h2 class="nome-etapa-cromatico">Saudações e STS</h2>
+        </div>
+        <p>Depois das perguntas, todos deverão retornar ao portão da igreja e realizar as saudações:</p>
+        <div class="bloco-saudacoes">
+          <p class="saudacao-vermelha">“Saudações, senhor Capelão.”</p>
+          <p class="saudacao-amarela">“Saudações, senhores Capelães.”</p>
+        </div>
+        <p class="linha-negrito">
+          Quem errar as saudações será <span class="palavra-dispensado">dispensado</span>. Quem acertar deverá realizar o <strong>STS</strong> e permanecer em formação.
+        </p>
+      </section>
+
+      <!-- 5. JJS -->
+      <section id="etapa-5" class="card">
+        <div class="card-cabecalho card-cabecalho-pontos">
+          <div class="card-titulo-grupo">
+            <span class="numero">05</span>
+            <h2 class="nome-etapa-cromatico">JJS</h2>
+          </div>
+          <span class="badge-pontos-direita">
+            <span>PONTOS</span>
+            <strong class="numero-pontos-branco">1+</strong>
+          </span>
+        </div>
+        <p class="linha-negrito">Quando todos estiverem no <strong>STS</strong>, o instrutor dará início ao <strong>JJS</strong>. Quem concluir dentro do tempo estabelecido receberá <strong>1 ponto</strong>. Quem não concluir dentro do tempo será <span class="palavra-dispensado">dispensado</span>.</p>
+
+        <div class="tabela-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Plataforma</th>
+                <th>Quantidade</th>
+                <th>Tempo limite</th>
+                <th>Pontuação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mobile</td>
+                <td>165 JJ’s</td>
+                <td>140 segundos</td>
+                <td>1 ponto</td>
+              </tr>
+              <tr>
+                <td>Consoles</td>
+                <td>220 JJ’s</td>
+                <td>170 segundos</td>
+                <td>1 ponto</td>
+              </tr>
+              <tr>
+                <td>PC</td>
+                <td>140 JJ’s</td>
+                <td>145 segundos</td>
+                <td>1 ponto</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. VOLVERS -->
+      <section id="etapa-6" class="card">
+        <div class="card-cabecalho card-cabecalho-pontos">
+          <div class="card-titulo-grupo">
+            <span class="numero">06</span>
+            <h2 class="nome-etapa-cromatico">Volvers</h2>
+          </div>
+          <span class="badge-pontos-direita">
+            <span>PONTOS</span>
+            <strong class="numero-pontos-branco">1+</strong>
+          </span>
+        </div>
+        <p class="linha-negrito">Serão realizados <strong>7 Volvers escritos</strong>. Durante essa etapa, <strong>haverá comandos falsos</strong>.</p>
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Ao atingir <strong>2 erros</strong>, o participante será <span class="palavra-dispensado">dispensado</span>.
+          </span>
+        </div>
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Caso errar <strong>1 volver</strong> não receberá ponto.
+          </span>
+        </div>
+      </section>
+
+      <!-- 7. FORMAÇÃO E MARCHA -->
+      <section id="etapa-7" class="card">
+        <div class="card-cabecalho">
+          <span class="numero">07</span>
+          <h2 class="nome-etapa-cromatico">Formação e marcha</h2>
+        </div>
+        <p class="linha-negrito">Após essa etapa, o <strong class="coroinha-destaque">Coroinha</strong> deverá organizar os participantes <strong>restantes em fila única no portão da igreja e anunciar os comandos abaixo</strong>, exatamente nesta ordem:</p>
+        <div class="bloco-comandos luz-cursor-box" data-spotlight>
+          <p class="rotulo">Os comandos devem ser:</p>
+          <ul class="lista-comandos">
+            <li>ATENÇÃO FIÉIS, PREPARAR PARA MARCHAR!</li>
+            <li>ATENÇÃO FIÉIS, MARCHEM!</li>
+            <li>ATENÇÃO FIÉIS, AUTO!</li>
+          </ul>
+        </div>
+        <p class="linha-negrito">Os comandos devem ser escritos em <strong>letras maiúsculas</strong>, com <strong>vírgula depois de “FIÉIS”</strong>. Em seguida, o grupo deverá marchar até os parkours.</p>
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Se o <strong class="coroinha-destaque">COROINHA!</strong> errar os comandos <strong>2 vezes</strong>, será <span class="palavra-dispensado">dispensado</span>.
+          </span>
+        </div>
+      </section>
+
+      <!-- 8. PARKOURS -->
+      <section id="etapa-8" class="card">
+        <div class="card-cabecalho card-cabecalho-pontos">
+          <div class="card-titulo-grupo">
+            <span class="numero">08</span>
+            <h2 class="nome-etapa-cromatico">Parkours</h2>
+          </div>
+          <span class="badge-pontos-direita">
+            <span>PONTOS</span>
+            <strong class="numero-pontos-branco">4+</strong>
+          </span>
+        </div>
+        <ul class="lista-tempos linha-negrito">
+          <li><strong>Parkour 1:</strong> 6 segundos</li>
+          <li><strong>Parkour 2:</strong> 7 segundos</li>
+          <li><strong>Parkour 3:</strong> 5 segundos</li>
+          <li><strong>Parkour 4:</strong> 5 segundos</li>
+        </ul>
+
+        <div class="bloco-torre">
+          <span class="rotulo-torre linha-negrito"><strong>Torre:</strong></span>
+          <div class="chave-torre" aria-hidden="true">{</div>
+          <div class="plataformas-torre">
+            <div class="item-torre">
+              <span class="grad-cinza-pc">PC/CONSOLE</span>: <span class="linha-negrito"><strong>5 segundos</strong></span>
+            </div>
+            <div class="item-torre">
+              <span class="grad-cinza-mobile">MOBILES</span>: <span class="linha-negrito"><strong>7 segundos</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="adendo-verde-barra">
+          <span class="barra-verde" aria-hidden="true"></span>
+          <span class="texto-verde">Cada parkour concluído vale 1 ponto.</span>
+        </div>
+
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Se o participante não passar de <strong>3 parkours</strong>, pode <span class="palavra-dispensado">dispensar</span>.
+          </span>
+        </div>
+      </section>
+
+      <!-- 9. PVP -->
+      <section id="etapa-9" class="card">
+        <div class="card-cabecalho card-cabecalho-pontos">
+          <div class="card-titulo-grupo">
+            <span class="numero">09</span>
+            <h2 class="nome-etapa-cromatico">PvP</h2>
+          </div>
+          <span class="badge-pontos-direita">
+            <span>PONTOS</span>
+            <strong class="numero-pontos-branco">2+</strong>
+          </span>
+        </div>
+        <p class="linha-negrito">
+          Serão realizadas <strong>4 rodadas</strong> de PvP. Cada rodada vale <strong>0,5 ponto</strong>. Deverá solicitar um <span class="guarda-cromatico">Guarda Suíça/Real</span> para ir as 4 Rodas contra o participante.
+        </p>
+        <ul class="lista-detalhes linha-negrito">
+          <li><strong>Arma usada:</strong> <span class="arma-g360">g360</span></li>
+          <li><strong>Início:</strong> após o timer de <strong>3 segundos</strong>, o PvP é iniciado</li>
+        </ul>
+      </section>
+
+      <!-- 10. CORTE APÓS O PVP -->
+      <section id="etapa-10" class="card card-corte">
+        <div class="card-cabecalho">
+          <span class="numero">10</span>
+          <h2 class="nome-etapa-cromatico">Corte após o PvP</h2>
+        </div>
+        <p class="linha-negrito">Após as quatro rodadas, somente os participantes com <span class="pontos-verdes">6 pontos ou mais</span> poderão continuar.</p>
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Quem tiver <span class="pontos-verdes">menos de 6 pontos</span> será <span class="palavra-dispensado">dispensado</span>.
+          </span>
+        </div>
+      </section>
+
+      <!-- 11. O BATISMO -->
+      <section id="etapa-11" class="card">
+        <div class="card-cabecalho card-cabecalho-pontos">
+          <div class="card-titulo-grupo">
+            <span class="numero">11</span>
+            <h2 class="nome-etapa-cromatico">O Batismo</h2>
+          </div>
+          <span class="badge-pontos-direita">
+            <span>PONTOS</span>
+            <strong class="numero-pontos-branco">1+</strong>
+          </span>
+        </div>
+        <p class="linha-negrito">O <strong class="coroinha-destaque">COROINHA</strong> vai fazer uma marcha até a borda da praia, e todos vão fazer um <strong>Ombro a ombro</strong>. Logo após estarem em formação, o instrutor irá colocar um timer de <strong>7 segundos</strong> para todos atravessarem o mar para se batizarem.</p>
+
+        <div class="bloco-video-etapa luz-cursor-box" data-spotlight>
+          <button type="button" class="video-thumb-card" data-video="imagens/batismo.mp4" data-titulo="O Batismo" aria-label="Reproduzir vídeo O Batismo">
+            <span class="etiqueta-video-real">Vídeo — O Batismo</span>
+            <video src="imagens/batismo.mp4#t=0.1" muted preload="metadata" playsinline></video>
+            <span class="play-minimal-brilhante" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="38" height="38" fill="none">
+                <path d="M8.5 5.8C8.5 4.4 10.05 3.55 11.24 4.3L22.34 11.3C23.45 12 23.45 13.62 22.34 14.32L11.24 21.32C10.05 22.07 8.5 21.22 8.5 19.82V5.8Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="faixa-adendo">
+          <span class="texto-adendo">
+            Quem não chegar a tempo irá <strong>perder 1 ponto</strong>.
+          </span>
+        </div>
+      </section>
+
+      <!-- 12. MARCHA ATÉ A CAPELA STS -->
+      <section id="etapa-12" class="card">
+        <div class="card-cabecalho">
+          <span class="numero">12</span>
+          <h2 class="nome-etapa-cromatico">Marcha até a Capela STS</h2>
+        </div>
+        <p class="linha-negrito">O <strong class="coroinha-destaque">Coroinha</strong> deverá conduzir os participantes até a Capela, utilizando os comandos de marcha ensinados anteriormente.</p>
+      </section>
+
+      <!-- 13. TEXTO SOBRE A CAPELA -->
+      <section id="etapa-13" class="card">
+        <div class="card-cabecalho card-cabecalho-pontos">
+          <div class="card-titulo-grupo">
+            <span class="numero">13</span>
+            <h2 class="nome-etapa-cromatico">Texto sobre a Capela</h2>
+          </div>
+          <span class="badge-pontos-direita">
+            <span>PONTOS</span>
+            <strong class="numero-pontos-branco">1+</strong>
+          </span>
+        </div>
+        <p class="linha-negrito">Na Capela, o instrutor solicitará um texto de <strong>3 linhas</strong>, com o tema: <strong>“Por que você deseja fazer parte da Capela?”</strong>.</p>
+        <ul class="lista-detalhes bullets-etapa-13">
+          <li>Tempo para escrever: <strong>70 segundos</strong></li>
+          <li>Pontuação: <strong>1 ponto</strong></li>
+          <li>Regra: <strong>qualquer erro gramatical faz o participante não ganhar o ponto</strong></li>
+        </ul>
+      </section>
+
+      <!-- 14. PERGUNTA FINAL -->
+      <section id="etapa-14" class="card">
+        <div class="card-cabecalho card-cabecalho-pontos">
+          <div class="card-titulo-grupo">
+            <span class="numero">14</span>
+            <h2 class="nome-etapa-cromatico">Pergunta final</h2>
+          </div>
+          <span class="badge-pontos-direita">
+            <span>PONTOS</span>
+            <strong class="numero-pontos-branco">1+</strong>
+          </span>
+        </div>
+        <p class="linha-negrito">O instrutor fará uma pergunta sobre a Capela. O participante terá <strong>25 segundos</strong> para responder. A resposta vale <strong>1 ponto</strong>.</p>
+        <div class="faixa-adendo">
+          <span class="texto-adendo adendo-vermelho-puro">
+            Pergunta que o instrutor preferir sobre a Capela.
+          </span>
+        </div>
+
+        <div class="aba-sugestoes-container">
+          <button type="button" class="aba-sugestoes-toggle" aria-expanded="false" aria-controls="painel-sugestoes-14">
+            <span class="titulo-sugestoes-azul">Sugestões perguntas</span>
+            <span class="estado-aba-sugestoes">Abrir / Minimizar</span>
+          </button>
+          <div id="painel-sugestoes-14" class="aba-sugestoes-painel">
+            <div class="aba-sugestoes-inner">
+              <ol class="lista-sugestoes-perguntas">
+                <li>1. qual o nome da placa que tem na capela?</li>
+                <li>2. Qual o nosso Templário?</li>
+                <li>3. Nome do Criador da Capela?</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. APROVAÇÃO FINAL -->
+      <section id="etapa-15" class="card card-aprovacao">
+        <div class="card-cabecalho">
+          <span class="numero numero-verde">15</span>
+          <h2 class="nome-etapa-verde">Aprovação final</h2>
+        </div>
+        <p class="texto-aprovacao-verde">
+          Para ser aprovado no TAF completo, o participante deverá alcançar pelo menos 8 pontos.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>Capelania Militar &bull; Script de TAF — Manual dos Instrutores</p>
+      <button type="button" id="btn-trocar-plataforma" class="btn-trocar-plataforma">
+        Trocar plataforma (PC / Celular)
+      </button>
+    </div>
+  </footer>
+  </template>
+
+  <script>
+    const MAX_TENTATIVAS = 3;
+
+    const seletorChave = document.getElementById("seletor-chave");
+    const formChaveAcesso = document.getElementById("form-chave-acesso");
+    const inputChaveAcesso = document.getElementById("input-chave-acesso");
+    const btnOlhinhoChave = document.getElementById("btn-olhinho-chave");
+    const iconeOlhoAberto = document.getElementById("icone-olho-aberto");
+    const iconeOlhoFechado = document.getElementById("icone-olho-fechado");
+    const badgeTentativasChave = document.getElementById("badge-tentativas-chave");
+    const feedbackChaveAcesso = document.getElementById("feedback-chave-acesso");
+    const overlayAcessoLiberado = document.getElementById("overlay-acesso-liberado");
+    const textoLiberadoAnimado = document.getElementById("texto-liberado-animado");
+    const overlayAcessoNegado = document.getElementById("overlay-acesso-negado");
+    const fluxoCodigosTerminal = document.getElementById("fluxo-codigos-terminal");
+    const matrixCanvas = document.getElementById("matrix-codigo-canvas");
+
+    let seletorPlataforma = null;
+    let btnTrocarPlataforma = null;
+    let modalVideo = null;
+    let modalPlayer = null;
+    let modalTitulo = null;
+    let btnFecharVideo = null;
+    let modalCreditos = null;
+    let btnAbrirCreditos = null;
+    let btnFecharCreditos = null;
+
+    let tentativasRestantes = MAX_TENTATIVAS;
+    let chaveBloqueada = false;
+    let chaveLiberada = false;
+    let matrixRafId = null;
+    let verificando = false;
+    const dadosCifrados = document.getElementById("conteudo-cifrado");
+
+    function atualizarTravaScroll() {
+      const temOverlayAtivo =
+        (seletorChave && seletorChave.classList.contains("aberto")) ||
+        (seletorPlataforma && seletorPlataforma.classList.contains("aberto")) ||
+        (overlayAcessoNegado && overlayAcessoNegado.classList.contains("visivel")) ||
+        (modalVideo && modalVideo.classList.contains("aberto")) ||
+        (modalCreditos && modalCreditos.classList.contains("aberto"));
+
+      document.body.style.overflow = temOverlayAtivo ? "hidden" : "";
+    }
+
+    function fecharTelaChave() {
+      if (!seletorChave) return;
+      seletorChave.classList.remove("aberto");
+      seletorChave.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("chave-pendente");
+      matrixRafId = null;
+      atualizarTravaScroll();
+    }
+
+    function abrirSeletorPlataforma() {
+      fecharTelaChave();
+      if (!seletorPlataforma) return;
+      document.body.classList.add("plataforma-pendente");
+      seletorPlataforma.classList.add("aberto");
+      seletorPlataforma.setAttribute("aria-hidden", "false");
+      atualizarTravaScroll();
+    }
+
+    function aplicarPlataforma(modo) {
+      fecharTelaChave();
+      document.body.classList.remove("plataforma-pendente", "modo-pc", "modo-mobile");
+      document.body.classList.add(modo === "mobile" ? "modo-mobile" : "modo-pc");
+      if (seletorPlataforma) {
+        seletorPlataforma.classList.remove("aberto");
+        seletorPlataforma.setAttribute("aria-hidden", "true");
+      }
+      atualizarTravaScroll();
+    }
+
+    atualizarTravaScroll();
+
+    function base64ParaBytes(texto) {
+      const bin = atob(texto);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function decifrarConteudo(chave) {
+      if (!window.crypto || !crypto.subtle) throw new Error("sem-crypto");
+      const pacote = JSON.parse(dadosCifrados.textContent);
+      const material = await crypto.subtle.importKey("raw", new TextEncoder().encode(chave), "PBKDF2", false, ["deriveKey"]);
+      const chaveAes = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: base64ParaBytes(pacote.salt), iterations: pacote.iter, hash: "SHA-256" },
+        material,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+      const aberto = await crypto.subtle.decrypt({ name: "AES-GCM", iv: base64ParaBytes(pacote.iv) }, chaveAes, base64ParaBytes(pacote.dados));
+      return new TextDecoder().decode(aberto);
+    }
+
+    function montarAplicacao(htmlApp) {
+      if (seletorPlataforma || !dadosCifrados) return;
+      const modelo = document.createElement("template");
+      modelo.innerHTML = htmlApp;
+      document.body.insertBefore(modelo.content, dadosCifrados);
+      dadosCifrados.remove();
+
+      seletorPlataforma = document.getElementById("seletor-plataforma");
+      btnTrocarPlataforma = document.getElementById("btn-trocar-plataforma");
+      modalVideo = document.getElementById("modal-video-foco");
+      modalPlayer = document.getElementById("modal-video-player");
+      modalTitulo = document.getElementById("modal-video-titulo");
+      btnFecharVideo = document.getElementById("btn-fechar-video");
+      modalCreditos = document.getElementById("modal-creditos");
+      btnAbrirCreditos = document.getElementById("btn-abrir-creditos");
+      btnFecharCreditos = document.getElementById("btn-fechar-creditos");
+
+      iniciarAplicacao();
+    }
+
+    // Chuva binária 0101010101 no canvas
+    function iniciarMatrixBinario() {
+      if (!matrixCanvas) return;
+      const ctx = matrixCanvas.getContext("2d");
+      if (!ctx) return;
+
+      const fontSize = 16;
+      let colunas = 0;
+      let gotas = [];
+
+      function redimensionar() {
+        matrixCanvas.width = window.innerWidth;
+        matrixCanvas.height = window.innerHeight;
+        colunas = Math.max(1, Math.floor(matrixCanvas.width / fontSize));
+        gotas = Array.from({ length: colunas }, () => Math.random() * -40);
+      }
+
+      redimensionar();
+      window.addEventListener("resize", redimensionar);
+
+      function desenhar() {
+        if (!seletorChave || !seletorChave.classList.contains("aberto")) {
+          matrixRafId = null;
+          return;
+        }
+
+        ctx.fillStyle = "rgba(3, 10, 5, 0.14)";
+        ctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+
+        ctx.font = `700 ${fontSize}px "Share Tech Mono", monospace`;
+
+        for (let i = 0; i < gotas.length; i++) {
+          const bit = Math.random() > 0.5 ? "1" : "0";
+          const x = i * fontSize;
+          const y = gotas[i] * fontSize;
+
+          ctx.fillStyle = Math.random() > 0.92 ? "#a7f3d0" : "#00ff66";
+          ctx.fillText(bit, x, y);
+
+          if (y > matrixCanvas.height && Math.random() > 0.972) {
+            gotas[i] = 0;
+          }
+          gotas[i] += 0.55 + Math.random() * 0.45;
+        }
+
+        matrixRafId = requestAnimationFrame(desenhar);
+      }
+
+      if (!matrixRafId) {
+        matrixRafId = requestAnimationFrame(desenhar);
+      }
+    }
+
+    // Fluxo contínuo de linhas de código passando
+    const linhasCodigoHack = [
+      "0101010101 :: mount /dev/taf_capelania --read-only",
+      "1011001010 :: ssh_handshake(0x9F4A) -> VERIFYING_SIG",
+      "0110100101 :: scan_ports [22, 443, 8443] -> OPEN_SECURE",
+      "1100101100 :: sha256(TAF.KEY) == EXPECT_HASH [PENDING]",
+      "0101110010 :: inject_kernel_hook --module=auth_guard.ko",
+      "1001011011 :: stream_bitmask 01010101010101010101 OK",
+      "0111010100 :: decrypt_payload --cipher=AES256-GCM",
+      "1010101010 :: audit_trail --user=instrutor_check"
+    ];
+
+    function popularFluxoCodigos() {
+      if (!fluxoCodigosTerminal) return;
+      fluxoCodigosTerminal.innerHTML = "";
+      for (let repeat = 0; repeat < 3; repeat++) {
+        linhasCodigoHack.forEach((linha, idx) => {
+          const p = document.createElement("div");
+          p.className = "linha-codigo-passando";
+          p.textContent = `${String((repeat * linhasCodigoHack.length + idx + 1)).padStart(2, "0")}  ${linha}  0101010101`;
+          fluxoCodigosTerminal.appendChild(p);
+        });
+      }
+    }
+
+    popularFluxoCodigos();
+    iniciarMatrixBinario();
+
+    // Olhinho: quando ativado, esconde o que está escrito (input type="password")
+    if (btnOlhinhoChave && inputChaveAcesso) {
+      btnOlhinhoChave.addEventListener("click", () => {
+        const escondido = inputChaveAcesso.type === "password";
+        const proximoEstadoEscondido = !escondido;
+
+        inputChaveAcesso.type = proximoEstadoEscondido ? "password" : "text";
+        btnOlhinhoChave.setAttribute("aria-pressed", String(proximoEstadoEscondido));
+        btnOlhinhoChave.classList.toggle("ativo", proximoEstadoEscondido);
+
+        if (iconeOlhoAberto && iconeOlhoFechado) {
+          iconeOlhoAberto.classList.toggle("oculto", proximoEstadoEscondido);
+          iconeOlhoFechado.classList.toggle("oculto", !proximoEstadoEscondido);
+        }
+      });
+    }
+
+    function atualizarBadgeTentativas() {
+      if (!badgeTentativasChave) return;
+      if (chaveBloqueada) {
+        badgeTentativasChave.textContent = "BLOQUEADO";
+        badgeTentativasChave.classList.add("bloqueado");
+        return;
+      }
+      badgeTentativasChave.textContent =
+        tentativasRestantes === 1 ? "1 TENTATIVA RESTANTE" : `${tentativasRestantes} TENTATIVAS`;
+    }
+
+    function animarMensagemLiberado(mensagem, aoConcluir) {
+      if (!overlayAcessoLiberado || !textoLiberadoAnimado) {
+        aoConcluir();
+        return;
+      }
+
+      overlayAcessoLiberado.classList.add("visivel");
+      overlayAcessoLiberado.setAttribute("aria-hidden", "false");
+      textoLiberadoAnimado.textContent = "";
+
+      let i = 0;
+      function digitar() {
+        if (i < mensagem.length) {
+          textoLiberadoAnimado.textContent += mensagem.charAt(i);
+          i += 1;
+          setTimeout(digitar, 42);
+        } else {
+          setTimeout(aoConcluir, 900);
+        }
+      }
+
+      setTimeout(digitar, 120);
+    }
+
+    function exibirTelaNegadoDefinitivo() {
+      chaveBloqueada = true;
+      atualizarBadgeTentativas();
+      if (seletorChave) {
+        seletorChave.classList.remove("aberto");
+        seletorChave.setAttribute("aria-hidden", "true");
+      }
+      if (overlayAcessoNegado) {
+        overlayAcessoNegado.classList.add("visivel");
+        overlayAcessoNegado.setAttribute("aria-hidden", "false");
+      }
+      atualizarTravaScroll();
+    }
+
+    if (formChaveAcesso && inputChaveAcesso) {
+      formChaveAcesso.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (chaveBloqueada || chaveLiberada || verificando) return;
+
+        const digitada = inputChaveAcesso.value.trim();
+        if (!digitada) return;
+
+        verificando = true;
+        let htmlApp = null;
+        let semCripto = false;
+        try {
+          htmlApp = await decifrarConteudo(digitada);
+        } catch (erro) {
+          semCripto = Boolean(erro && erro.message === "sem-crypto");
+        }
+        verificando = false;
+
+        if (semCripto) {
+          feedbackChaveAcesso.className = "feedback-chave-acesso erro";
+          feedbackChaveAcesso.textContent = "Abra o site por um endereço seguro (https://) para validar a chave.";
+          return;
+        }
+
+        if (htmlApp !== null) {
+          chaveLiberada = true;
+          feedbackChaveAcesso.textContent = "";
+          inputChaveAcesso.disabled = true;
+          if (btnOlhinhoChave) btnOlhinhoChave.disabled = true;
+          const btnValidar = document.getElementById("btn-validar-chave");
+          if (btnValidar) btnValidar.disabled = true;
+
+          montarAplicacao(htmlApp);
+
+          animarMensagemLiberado("ACESSO LIBERADO, BEM VINDO INSTRUTOR", () => {
+            abrirSeletorPlataforma();
+          });
+        } else {
+          tentativasRestantes -= 1;
+          inputChaveAcesso.value = "";
+
+          if (tentativasRestantes <= 0) {
+            tentativasRestantes = 0;
+            feedbackChaveAcesso.textContent = "";
+            exibirTelaNegadoDefinitivo();
+          } else {
+            atualizarBadgeTentativas();
+            feedbackChaveAcesso.className = "feedback-chave-acesso erro";
+            feedbackChaveAcesso.textContent = `Chave incorreta. Restam ${tentativasRestantes} ${
+              tentativasRestantes === 1 ? "tentativa" : "tentativas"
+            }.`;
+            inputChaveAcesso.focus();
+          }
+        }
+      });
+    }
+
+    function iniciarAplicacao() {
+    document.querySelectorAll("[data-escolher-plataforma]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const modo = btn.dataset.escolherPlataforma;
+        aplicarPlataforma(modo);
+      });
+    });
+
+    if (btnTrocarPlataforma) {
+      btnTrocarPlataforma.addEventListener("click", (e) => {
+        e.preventDefault();
+        abrirSeletorPlataforma();
+      });
+    }
+
+    // Luz orgânica que acompanha suavemente o cursor dentro dos quadrantes de comando e vídeo
+    document.querySelectorAll("[data-spotlight]").forEach((box) => {
+      let targetX = box.clientWidth / 2;
+      let targetY = box.clientHeight / 2;
+      let currentX = targetX;
+      let currentY = targetY;
+      let isInside = false;
+      let rafId = null;
+
+      function animate() {
+        currentX += (targetX - currentX) * 0.14;
+        currentY += (targetY - currentY) * 0.14;
+
+        box.style.setProperty("--mx", `${currentX.toFixed(1)}px`);
+        box.style.setProperty("--my", `${currentY.toFixed(1)}px`);
+
+        if (isInside || Math.abs(targetX - currentX) > 0.4 || Math.abs(targetY - currentY) > 0.4) {
+          rafId = requestAnimationFrame(animate);
+        } else {
+          rafId = null;
+        }
+      }
+
+      box.addEventListener("mouseenter", (event) => {
+        const rect = box.getBoundingClientRect();
+        targetX = event.clientX - rect.left;
+        targetY = event.clientY - rect.top;
+        currentX = targetX;
+        currentY = targetY;
+        box.style.setProperty("--mx", `${currentX.toFixed(1)}px`);
+        box.style.setProperty("--my", `${currentY.toFixed(1)}px`);
+        isInside = true;
+        box.classList.add("ativo");
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      });
+
+      box.addEventListener("mousemove", (event) => {
+        const rect = box.getBoundingClientRect();
+        targetX = event.clientX - rect.left;
+        targetY = event.clientY - rect.top;
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      });
+
+      box.addEventListener("mouseleave", () => {
+        isInside = false;
+        box.classList.remove("ativo");
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      });
+    });
+
+    // Mostrar / minimizar respostas da Etapa 03 ao clicar
+    document.querySelectorAll(".resposta-toggle").forEach((botao) => {
+      botao.addEventListener("click", () => {
+        const expanded = botao.getAttribute("aria-expanded") === "true";
+        const proximoEstado = !expanded;
+        botao.setAttribute("aria-expanded", String(proximoEstado));
+
+        const painelId = botao.getAttribute("aria-controls");
+        const painel = painelId ? document.getElementById(painelId) : botao.nextElementSibling;
+        if (painel) {
+          painel.classList.toggle("aberta", proximoEstado);
+        }
+
+        const indicador = botao.querySelector(".indicador-clique");
+        if (indicador) {
+          indicador.textContent = proximoEstado ? "Clique para ocultar" : "Clique para ver";
+        }
+      });
+    });
+
+    // Abrir / minimizar aba de Sugestões de Perguntas na Etapa 14
+    document.querySelectorAll(".aba-sugestoes-toggle").forEach((botao) => {
+      botao.addEventListener("click", () => {
+        const expanded = botao.getAttribute("aria-expanded") === "true";
+        const proximoEstado = !expanded;
+        botao.setAttribute("aria-expanded", String(proximoEstado));
+
+        const painelId = botao.getAttribute("aria-controls");
+        const painel = painelId ? document.getElementById(painelId) : botao.nextElementSibling;
+        if (painel) {
+          painel.classList.toggle("aberta", proximoEstado);
+        }
+
+        const status = botao.querySelector(".estado-aba-sugestoes");
+        if (status) {
+          status.textContent = proximoEstado ? "Minimizar" : "Abrir";
+        }
+      });
+    });
+
+    // Animação de digitação única (sem loop) com cursor piscando ao aparecer para o usuário
+    function iniciarDigitacaoUnica(el) {
+      if (el.dataset.digitado === "1") return;
+      el.dataset.digitado = "1";
+
+      const textoFinal = el.dataset.typewriter || "";
+      el.textContent = "";
+      el.classList.add("digitando");
+
+      let i = 0;
+      const velocidade = 95;
+
+      function escreverProximaLetra() {
+        if (i < textoFinal.length) {
+          el.textContent += textoFinal.charAt(i);
+          i += 1;
+          setTimeout(escreverProximaLetra, velocidade);
+        } else {
+          el.classList.remove("digitando");
+          el.classList.add("concluido");
+        }
+      }
+
+      setTimeout(escreverProximaLetra, 260);
+    }
+
+    const comandosPixel = document.querySelectorAll("[data-typewriter]");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              iniciarDigitacaoUnica(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+
+      comandosPixel.forEach((el) => observer.observe(el));
+    } else {
+      comandosPixel.forEach((el) => iniciarDigitacaoUnica(el));
+    }
+
+    // Modal de vídeo nítido com fundo desfocado + botão fechar / clique fora / ESC
+    function abrirVideoModal(src, titulo) {
+      if (!modalVideo || !modalPlayer) return;
+      modalTitulo.textContent = titulo || "Vídeo";
+      modalPlayer.src = src;
+      modalPlayer.currentTime = 0;
+      modalVideo.classList.add("aberto");
+      modalVideo.setAttribute("aria-hidden", "false");
+      atualizarTravaScroll();
+
+      requestAnimationFrame(() => {
+        modalPlayer.play().catch(() => {});
+      });
+    }
+
+    function fecharVideoModal() {
+      if (!modalVideo || !modalPlayer || !modalVideo.classList.contains("aberto")) return;
+      modalPlayer.pause();
+      modalVideo.classList.remove("aberto");
+      modalVideo.setAttribute("aria-hidden", "true");
+      atualizarTravaScroll();
+
+      setTimeout(() => {
+        if (!modalVideo.classList.contains("aberto")) {
+          modalPlayer.removeAttribute("src");
+          modalPlayer.load();
+        }
+      }, 220);
+    }
+
+    document.querySelectorAll(".video-thumb-card").forEach((cardVideo) => {
+      cardVideo.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const src = cardVideo.dataset.video;
+        const titulo = cardVideo.dataset.titulo;
+        if (src) abrirVideoModal(src, titulo);
+      });
+    });
+
+    if (btnFecharVideo) {
+      btnFecharVideo.addEventListener("click", fecharVideoModal);
+    }
+
+    document.querySelectorAll("[data-fechar-video]").forEach((el) => {
+      el.addEventListener("click", fecharVideoModal);
+    });
+
+    // Modal de Créditos com fundo desfocado
+    function abrirModalCreditos() {
+      if (!modalCreditos) return;
+      modalCreditos.classList.add("aberto");
+      modalCreditos.setAttribute("aria-hidden", "false");
+      atualizarTravaScroll();
+    }
+
+    function fecharModalCreditos() {
+      if (!modalCreditos || !modalCreditos.classList.contains("aberto")) return;
+      modalCreditos.classList.remove("aberto");
+      modalCreditos.setAttribute("aria-hidden", "true");
+      atualizarTravaScroll();
+    }
+
+    if (btnAbrirCreditos) {
+      btnAbrirCreditos.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        abrirModalCreditos();
+      });
+    }
+
+    if (btnFecharCreditos) {
+      btnFecharCreditos.addEventListener("click", fecharModalCreditos);
+    }
+
+    document.querySelectorAll("[data-fechar-creditos]").forEach((el) => {
+      el.addEventListener("click", fecharModalCreditos);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        fecharVideoModal();
+        fecharModalCreditos();
+      }
+    });
+    }
+  </script>
+</body>
+</html>
