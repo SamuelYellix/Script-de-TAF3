@@ -6,12 +6,83 @@
   <title>Script de TAF — Capelania Militar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@700;800;900&family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@700;800;900&family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="plataforma-pendente">
+<body class="chave-pendente plataforma-pendente">
+  <!-- TELA INICIAL DE CHAVE DE ACESSO (ESTÉTICA PRETO & VERDE TERMINAL) -->
+  <div id="seletor-chave" class="seletor-chave aberto" role="dialog" aria-modal="true" aria-labelledby="titulo-seletor-chave">
+    <canvas id="matrix-codigo-canvas" class="matrix-codigo-canvas" aria-hidden="true"></canvas>
+    <div id="fluxo-codigos-terminal" class="fluxo-codigos-terminal" aria-hidden="true"></div>
+    <div class="seletor-chave-backdrop" aria-hidden="true"></div>
+
+    <div class="seletor-chave-caixa">
+      <div class="chave-topo-barra">
+        <span class="chave-ponto" aria-hidden="true"></span>
+        <span class="chave-terminal-tag">ROOT://CAPELANIA_MILITAR/AUTH_GATE</span>
+        <span id="badge-tentativas-chave" class="chave-status-badge">3 TENTATIVAS</span>
+      </div>
+
+      <span class="seletor-chave-selo">[ ACESSO RESTRITO • CHAVE DE SEGURANÇA ]</span>
+      <h2 id="titulo-seletor-chave" class="seletor-chave-titulo">DIGITE A CHAVE DE ACESSO</h2>
+      <p class="seletor-chave-subtitulo">Insira a credencial autorizada para prosseguir ao sistema</p>
+
+      <form id="form-chave-acesso" class="form-chave-acesso" autocomplete="off">
+        <label for="input-chave-acesso" class="sr-only">Chave de acesso</label>
+        <div class="campo-chave-wrap">
+          <span class="prefixo-chave" aria-hidden="true">&gt;_</span>
+          <input
+            type="text"
+            id="input-chave-acesso"
+            class="input-chave-grande"
+            placeholder="EX: TAF.XXXXXXXXXXXXXXX"
+            spellcheck="false"
+            required
+          />
+          <button
+            type="button"
+            id="btn-olhinho-chave"
+            class="btn-olhinho-chave"
+            aria-pressed="false"
+            aria-label="Ocultar ou mostrar o que está escrito na chave"
+            title="Esconder / Mostrar chave"
+          >
+            <svg id="icone-olho-aberto" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+              <path d="M2.5 12C4.6 7.8 8 5.5 12 5.5C16 5.5 19.4 7.8 21.5 12C19.4 16.2 16 18.5 12 18.5C8 18.5 4.6 16.2 2.5 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <svg id="icone-olho-fechado" class="oculto" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+              <path d="M3 3L21 21M10.6 10.7A2.8 2.8 0 0 0 13.3 13.4M9.9 5.7A10.7 10.7 0 0 1 12 5.5C16 5.5 19.4 7.8 21.5 12A12.3 12.3 0 0 1 17.8 16.4M6.6 6.7A12.2 12.2 0 0 0 2.5 12C4.6 16.2 8 18.5 12 18.5A10.4 10.4 0 0 0 15.6 17.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <button type="submit" id="btn-validar-chave" class="btn-validar-chave">
+          VALIDAR CHAVE
+        </button>
+      </form>
+
+      <p id="feedback-chave-acesso" class="feedback-chave-acesso" role="status" aria-live="polite"></p>
+
+      <!-- ANIMAÇÃO DE ACESSO LIBERADO -->
+      <div id="overlay-acesso-liberado" class="overlay-acesso-liberado" aria-hidden="true">
+        <div class="liberado-pulso-anel" aria-hidden="true"></div>
+        <span class="liberado-tag">[ AUTH_OK • TOKEN VERIFICADO ]</span>
+        <p id="texto-liberado-animado" class="texto-liberado-animado"></p>
+      </div>
+
+      <!-- TELA VERMELHA DE BLOQUEIO APÓS 3 ERROS -->
+      <div id="overlay-acesso-negado" class="overlay-acesso-negado" role="alert" aria-hidden="true">
+        <div class="negado-selo-alerta">[ ERRO 403 • TENTATIVAS ESGOTADAS ]</div>
+        <h3 class="negado-titulo">VOCÊ NÃO TEM ACESSO</h3>
+        <p class="negado-mensagem">SOMENTE INSTRUTOR</p>
+        <p class="negado-detalhe">As 3 tentativas de autenticação foram utilizadas. Sessão bloqueada por segurança.</p>
+      </div>
+    </div>
+  </div>
+
   <!-- TELA INICIAL DE ESCOLHA DE PLATAFORMA (PC / MOBILE) -->
-  <div id="seletor-plataforma" class="seletor-plataforma aberto" role="dialog" aria-modal="true" aria-labelledby="titulo-seletor-plataforma">
+  <div id="seletor-plataforma" class="seletor-plataforma" role="dialog" aria-modal="true" aria-labelledby="titulo-seletor-plataforma">
     <div class="seletor-backdrop"></div>
     <div class="seletor-caixa">
       <div class="seletor-cabecalho">
@@ -627,17 +698,38 @@
   </footer>
 
   <script>
+    const CHAVE_CORRETA = "TAF.2387421KJFCDEV";
+    const MAX_TENTATIVAS = 3;
+
+    // Tela de chave de acesso (estética preto & verde com 0101010101 e códigos passando)
+    const seletorChave = document.getElementById("seletor-chave");
+    const formChaveAcesso = document.getElementById("form-chave-acesso");
+    const inputChaveAcesso = document.getElementById("input-chave-acesso");
+    const btnOlhinhoChave = document.getElementById("btn-olhinho-chave");
+    const iconeOlhoAberto = document.getElementById("icone-olho-aberto");
+    const iconeOlhoFechado = document.getElementById("icone-olho-fechado");
+    const badgeTentativasChave = document.getElementById("badge-tentativas-chave");
+    const feedbackChaveAcesso = document.getElementById("feedback-chave-acesso");
+    const overlayAcessoLiberado = document.getElementById("overlay-acesso-liberado");
+    const textoLiberadoAnimado = document.getElementById("texto-liberado-animado");
+    const overlayAcessoNegado = document.getElementById("overlay-acesso-negado");
+    const fluxoCodigosTerminal = document.getElementById("fluxo-codigos-terminal");
+    const matrixCanvas = document.getElementById("matrix-codigo-canvas");
+
+    let tentativasRestantes = MAX_TENTATIVAS;
+    let chaveBloqueada = false;
+    let chaveLiberada = false;
+    let matrixRafId = null;
+
     // Seletor inicial de plataforma (PC / Mobile)
     const seletorPlataforma = document.getElementById("seletor-plataforma");
     const btnTrocarPlataforma = document.getElementById("btn-trocar-plataforma");
 
-    function aplicarPlataforma(modo) {
-      document.body.classList.remove("plataforma-pendente", "modo-pc", "modo-mobile");
-      document.body.classList.add(modo === "mobile" ? "modo-mobile" : "modo-pc");
-      if (seletorPlataforma) {
-        seletorPlataforma.classList.remove("aberto");
-        seletorPlataforma.setAttribute("aria-hidden", "true");
-      }
+    function travarScroll() {
+      document.body.style.overflow = "hidden";
+    }
+
+    function destravarScroll() {
       document.body.style.overflow = "";
     }
 
@@ -646,11 +738,214 @@
       document.body.classList.add("plataforma-pendente");
       seletorPlataforma.classList.add("aberto");
       seletorPlataforma.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
+      travarScroll();
     }
 
-    if (seletorPlataforma && seletorPlataforma.classList.contains("aberto")) {
-      document.body.style.overflow = "hidden";
+    function aplicarPlataforma(modo) {
+      document.body.classList.remove("plataforma-pendente", "modo-pc", "modo-mobile");
+      document.body.classList.add(modo === "mobile" ? "modo-mobile" : "modo-pc");
+      if (seletorPlataforma) {
+        seletorPlataforma.classList.remove("aberto");
+        seletorPlataforma.setAttribute("aria-hidden", "true");
+      }
+      if (!document.body.classList.contains("chave-pendente")) {
+        destravarScroll();
+      }
+    }
+
+    if (seletorChave && seletorChave.classList.contains("aberto")) {
+      travarScroll();
+    }
+
+    // Chuva binária 0101010101 no canvas
+    function iniciarMatrixBinario() {
+      if (!matrixCanvas) return;
+      const ctx = matrixCanvas.getContext("2d");
+      if (!ctx) return;
+
+      const fontSize = 16;
+      let colunas = 0;
+      let gotas = [];
+
+      function redimensionar() {
+        matrixCanvas.width = window.innerWidth;
+        matrixCanvas.height = window.innerHeight;
+        colunas = Math.max(1, Math.floor(matrixCanvas.width / fontSize));
+        gotas = Array.from({ length: colunas }, () => Math.random() * -40);
+      }
+
+      redimensionar();
+      window.addEventListener("resize", redimensionar);
+
+      function desenhar() {
+        if (!seletorChave || !seletorChave.classList.contains("aberto")) {
+          matrixRafId = null;
+          return;
+        }
+
+        ctx.fillStyle = "rgba(3, 10, 5, 0.14)";
+        ctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+
+        ctx.font = `700 ${fontSize}px "Share Tech Mono", monospace`;
+
+        for (let i = 0; i < gotas.length; i++) {
+          const bit = Math.random() > 0.5 ? "1" : "0";
+          const x = i * fontSize;
+          const y = gotas[i] * fontSize;
+
+          ctx.fillStyle = Math.random() > 0.92 ? "#a7f3d0" : "#00ff66";
+          ctx.fillText(bit, x, y);
+
+          if (y > matrixCanvas.height && Math.random() > 0.972) {
+            gotas[i] = 0;
+          }
+          gotas[i] += 0.55 + Math.random() * 0.45;
+        }
+
+        matrixRafId = requestAnimationFrame(desenhar);
+      }
+
+      if (!matrixRafId) {
+        matrixRafId = requestAnimationFrame(desenhar);
+      }
+    }
+
+    // Fluxo contínuo de linhas de código passando
+    const linhasCodigoHack = [
+      "0101010101 :: mount /dev/taf_capelania --read-only",
+      "1011001010 :: ssh_handshake(0x9F4A) -> VERIFYING_SIG",
+      "0110100101 :: scan_ports [22, 443, 8443] -> OPEN_SECURE",
+      "1100101100 :: sha256(TAF.KEY) == EXPECT_HASH [PENDING]",
+      "0101110010 :: inject_kernel_hook --module=auth_guard.ko",
+      "1001011011 :: stream_bitmask 01010101010101010101 OK",
+      "0111010100 :: decrypt_payload --cipher=AES256-GCM",
+      "1010101010 :: audit_trail --user=instrutor_check"
+    ];
+
+    function popularFluxoCodigos() {
+      if (!fluxoCodigosTerminal) return;
+      fluxoCodigosTerminal.innerHTML = "";
+      for (let repeat = 0; repeat < 3; repeat++) {
+        linhasCodigoHack.forEach((linha, idx) => {
+          const p = document.createElement("div");
+          p.className = "linha-codigo-passando";
+          p.textContent = `${String((repeat * linhasCodigoHack.length + idx + 1)).padStart(2, "0")}  ${linha}  0101010101`;
+          fluxoCodigosTerminal.appendChild(p);
+        });
+      }
+    }
+
+    popularFluxoCodigos();
+    iniciarMatrixBinario();
+
+    // Olhinho: quando ativado, esconde o que está escrito (input type="password")
+    if (btnOlhinhoChave && inputChaveAcesso) {
+      btnOlhinhoChave.addEventListener("click", () => {
+        const escondido = inputChaveAcesso.type === "password";
+        const proximoEstadoEscondido = !escondido;
+
+        inputChaveAcesso.type = proximoEstadoEscondido ? "password" : "text";
+        btnOlhinhoChave.setAttribute("aria-pressed", String(proximoEstadoEscondido));
+        btnOlhinhoChave.classList.toggle("ativo", proximoEstadoEscondido);
+
+        if (iconeOlhoAberto && iconeOlhoFechado) {
+          iconeOlhoAberto.classList.toggle("oculto", proximoEstadoEscondido);
+          iconeOlhoFechado.classList.toggle("oculto", !proximoEstadoEscondido);
+        }
+      });
+    }
+
+    function atualizarBadgeTentativas() {
+      if (!badgeTentativasChave) return;
+      if (chaveBloqueada) {
+        badgeTentativasChave.textContent = "BLOQUEADO";
+        badgeTentativasChave.classList.add("bloqueado");
+        return;
+      }
+      badgeTentativasChave.textContent =
+        tentativasRestantes === 1 ? "1 TENTATIVA RESTANTE" : `${tentativasRestantes} TENTATIVAS`;
+    }
+
+    function animarMensagemLiberado(mensagem, aoConcluir) {
+      if (!overlayAcessoLiberado || !textoLiberadoAnimado) {
+        aoConcluir();
+        return;
+      }
+
+      overlayAcessoLiberado.classList.add("visivel");
+      overlayAcessoLiberado.setAttribute("aria-hidden", "false");
+      textoLiberadoAnimado.textContent = "";
+
+      let i = 0;
+      function digitar() {
+        if (i < mensagem.length) {
+          textoLiberadoAnimado.textContent += mensagem.charAt(i);
+          i += 1;
+          setTimeout(digitar, 48);
+        } else {
+          setTimeout(aoConcluir, 1150);
+        }
+      }
+
+      setTimeout(digitar, 140);
+    }
+
+    function exibirTelaNegadoDefinitivo() {
+      chaveBloqueada = true;
+      atualizarBadgeTentativas();
+      if (inputChaveAcesso) inputChaveAcesso.disabled = true;
+      if (btnOlhinhoChave) btnOlhinhoChave.disabled = true;
+      const btnValidar = document.getElementById("btn-validar-chave");
+      if (btnValidar) btnValidar.disabled = true;
+
+      if (overlayAcessoNegado) {
+        overlayAcessoNegado.classList.add("visivel");
+        overlayAcessoNegado.setAttribute("aria-hidden", "false");
+      }
+    }
+
+    if (formChaveAcesso && inputChaveAcesso) {
+      formChaveAcesso.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (chaveBloqueada || chaveLiberada) return;
+
+        const digitada = inputChaveAcesso.value.trim();
+
+        if (digitada === CHAVE_CORRETA) {
+          chaveLiberada = true;
+          feedbackChaveAcesso.textContent = "";
+          feedbackChaveAcesso.className = "feedback-chave-acesso sucesso";
+          inputChaveAcesso.disabled = true;
+          if (btnOlhinhoChave) btnOlhinhoChave.disabled = true;
+          const btnValidar = document.getElementById("btn-validar-chave");
+          if (btnValidar) btnValidar.disabled = true;
+
+          animarMensagemLiberado("ACESSO LIBERADO, BEM VINDO INSTRUTOR", () => {
+            document.body.classList.remove("chave-pendente");
+            if (seletorChave) {
+              seletorChave.classList.remove("aberto");
+              seletorChave.setAttribute("aria-hidden", "true");
+            }
+            abrirSeletorPlataforma();
+          });
+        } else {
+          tentativasRestantes -= 1;
+          inputChaveAcesso.value = "";
+
+          if (tentativasRestantes <= 0) {
+            tentativasRestantes = 0;
+            feedbackChaveAcesso.textContent = "";
+            exibirTelaNegadoDefinitivo();
+          } else {
+            atualizarBadgeTentativas();
+            feedbackChaveAcesso.className = "feedback-chave-acesso erro";
+            feedbackChaveAcesso.textContent = `CHAVE INVÁLIDA! Restam ${tentativasRestantes} ${
+              tentativasRestantes === 1 ? "tentativa" : "tentativas"
+            }.`;
+            inputChaveAcesso.focus();
+          }
+        }
+      });
     }
 
     document.querySelectorAll("[data-escolher-plataforma]").forEach((btn) => {
@@ -812,7 +1107,7 @@
       modalPlayer.currentTime = 0;
       modalVideo.classList.add("aberto");
       modalVideo.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
+      travarScroll();
 
       requestAnimationFrame(() => {
         modalPlayer.play().catch(() => {});
@@ -824,7 +1119,9 @@
       modalPlayer.pause();
       modalVideo.classList.remove("aberto");
       modalVideo.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
+      if (!document.body.classList.contains("chave-pendente") && !document.body.classList.contains("plataforma-pendente")) {
+        destravarScroll();
+      }
 
       setTimeout(() => {
         if (!modalVideo.classList.contains("aberto")) {
@@ -859,14 +1156,16 @@
       if (!modalCreditos) return;
       modalCreditos.classList.add("aberto");
       modalCreditos.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
+      travarScroll();
     }
 
     function fecharModalCreditos() {
       if (!modalCreditos || !modalCreditos.classList.contains("aberto")) return;
       modalCreditos.classList.remove("aberto");
       modalCreditos.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
+      if (!document.body.classList.contains("chave-pendente") && !document.body.classList.contains("plataforma-pendente")) {
+        destravarScroll();
+      }
     }
 
     if (btnAbrirCreditos) {

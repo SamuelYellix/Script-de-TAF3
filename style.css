@@ -33,22 +33,349 @@ body {
   overflow-x: hidden;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.oculto {
+  display: none;
+}
+
+/* TELA DE CHAVE DE ACESSO MINIMALISTA (PRETO & VERDE + 0101010101) */
+.seletor-chave {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: #020804;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.seletor-chave.aberto {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.matrix-codigo-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: 0.36;
+  pointer-events: none;
+}
+
+.fluxo-codigos-terminal {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 12px 18px;
+  pointer-events: none;
+  opacity: 0.28;
+  font-family: "Share Tech Mono", "VT323", monospace;
+  font-size: clamp(0.76rem, 1.5vw, 0.94rem);
+  color: #22ff77;
+}
+
+.linha-codigo-passando {
+  white-space: nowrap;
+  animation: deslizarCodigoLinha 16s linear infinite;
+}
+
+.linha-codigo-passando:nth-child(even) {
+  color: #10b981;
+  animation-direction: reverse;
+  animation-duration: 21s;
+}
+
+@keyframes deslizarCodigoLinha {
+  0% {
+    transform: translateX(12%);
+  }
+  100% {
+    transform: translateX(-35%);
+  }
+}
+
+.seletor-chave-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(2, 14, 7, 0.45), rgba(1, 6, 3, 0.85) 78%);
+}
+
+.seletor-chave-caixa {
+  position: relative;
+  z-index: 4;
+  width: min(500px, 94vw);
+  padding: 28px 24px;
+  border-radius: 14px;
+  background: rgba(3, 12, 7, 0.96);
+  border: 1.5px solid #00ff66;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.88), 0 0 22px rgba(0, 255, 102, 0.24);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.seletor-chave-titulo {
+  font-family: "Montserrat", "Segoe UI", sans-serif;
+  font-size: clamp(1.2rem, 3.2vw, 1.6rem);
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #00ff66;
+  text-shadow: 0 0 12px rgba(0, 255, 102, 0.55);
+}
+
+.chave-status-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 255, 102, 0.65);
+  background-color: rgba(0, 255, 102, 0.08);
+  color: #00ff66;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.chave-status-badge.bloqueado {
+  border-color: #ff2e43;
+  background-color: rgba(255, 46, 67, 0.18);
+  color: #ff6b7a;
+}
+
+.form-chave-acesso {
+  width: 100%;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.campo-chave-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 12px;
+  border-radius: 10px;
+  background-color: #010804;
+  border: 1.5px solid #00ff66;
+}
+
+.input-chave-grande {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  padding: 13px 6px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #ecfdf5;
+  font-family: "Share Tech Mono", "VT323", monospace;
+  font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+  letter-spacing: 2px;
+}
+
+.input-chave-grande::placeholder {
+  color: rgba(110, 231, 183, 0.35);
+  letter-spacing: 1.4px;
+}
+
+.btn-olhinho-chave {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 255, 102, 0.5);
+  background-color: rgba(0, 255, 102, 0.06);
+  color: #00ff66;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-olhinho-chave:hover,
+.btn-olhinho-chave.ativo {
+  background-color: rgba(0, 255, 102, 0.2);
+  color: #d1fae5;
+}
+
+.btn-validar-chave {
+  padding: 13px 18px;
+  border-radius: 10px;
+  border: 1.5px solid #00ff66;
+  background-color: rgba(0, 255, 102, 0.16);
+  color: #00ff66;
+  font-family: "Montserrat", "Segoe UI", sans-serif;
+  font-size: 0.94rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-validar-chave:hover {
+  transform: translateY(-1px);
+  background-color: #00ff66;
+  color: #021107;
+}
+
+.feedback-chave-acesso {
+  min-height: 20px;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.feedback-chave-acesso.erro {
+  color: #ff4d61;
+}
+
+.feedback-chave-acesso.sucesso {
+  color: #00ff66;
+}
+
+/* ANIMAÇÃO DE ACESSO LIBERADO */
+.overlay-acesso-liberado {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 16, 8, 0.98);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.overlay-acesso-liberado.visivel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.liberado-pulso-anel {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 255, 102, 0.5);
+  animation: pulsarAnelVerde 1.4s ease-out infinite;
+}
+
+@keyframes pulsarAnelVerde {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.texto-liberado-animado {
+  position: relative;
+  z-index: 2;
+  font-family: "Montserrat", "Segoe UI", sans-serif;
+  font-size: clamp(1.05rem, 3.2vw, 1.5rem);
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #00ff66;
+  text-shadow: 0 0 14px rgba(0, 255, 102, 0.8);
+}
+
+/* TELA VERMELHA DE ACESSO NEGADO APÓS 3 TENTATIVAS */
+.overlay-acesso-negado {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(circle at center, #7f0816 0%, #260206 75%, #100002 100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.overlay-acesso-negado.visivel {
+  display: flex;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.negado-titulo {
+  font-family: "Montserrat", "Segoe UI", sans-serif;
+  font-size: clamp(1.65rem, 5.2vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: 1.8px;
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(255, 46, 67, 0.95);
+}
+
+.negado-mensagem {
+  font-family: "Montserrat", "Segoe UI", sans-serif;
+  font-size: clamp(1.15rem, 3.8vw, 1.85rem);
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #ffe63b;
+}
+
 /* TELA DE ESCOLHA INICIAL (PC / MOBILE) */
 .seletor-plataforma {
   position: fixed;
   inset: 0;
-  z-index: 200;
-  display: flex;
+  z-index: 320;
+  display: none;
   align-items: center;
   justify-content: center;
   padding: 20px;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.28s ease, visibility 0.28s ease;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
 }
 
 .seletor-plataforma.aberto {
+  display: flex;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -57,6 +384,8 @@ body {
 .seletor-backdrop {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  pointer-events: none;
   background:
     radial-gradient(circle at 50% 20%, rgba(125, 16, 35, 0.45), rgba(10, 3, 5, 0.92) 75%);
   backdrop-filter: blur(12px);
@@ -116,6 +445,8 @@ body {
 }
 
 .btn-plataforma {
+  position: relative;
+  z-index: 3;
   padding: 26px 18px;
   border-radius: 16px;
   border: 2px solid rgba(255, 230, 59, 0.65);
@@ -1898,6 +2229,10 @@ body.modo-mobile .rodape {
 }
 
 @media (max-width: 760px) {
+  .seletor-chave-caixa {
+    padding: 22px 16px;
+  }
+
   .seletor-caixa {
     padding: 24px 16px;
   }
